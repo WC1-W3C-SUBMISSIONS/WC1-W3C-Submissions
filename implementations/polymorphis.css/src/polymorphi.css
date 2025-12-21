@@ -1,0 +1,51 @@
+/* POLYMORPHI.CSS — 8-bit Standard Distribution */
+/* Jason Wallace (Alexander-Chase), 2025 */
+/* 69,888 tokens | 440KB gzipped */
+
+@import "substrate.css";
+
+/* Colors */
+@import "tokens/colors/blu.tokens.css";
+@import "tokens/colors/red.tokens.css";
+@import "tokens/colors/grn.tokens.css";
+@import "tokens/colors/ylw.tokens.css";
+@import "tokens/colors/org.tokens.css";
+@import "tokens/colors/pur.tokens.css";
+@import "tokens/colors/pnk.tokens.css";
+@import "tokens/colors/cyn.tokens.css";
+@import "tokens/colors/mag.tokens.css";
+@import "tokens/colors/vio.tokens.css";
+@import "tokens/colors/brn.tokens.css";
+@import "tokens/colors/gry.tokens.css";
+@import "tokens/colors/wht.tokens.css";
+@import "tokens/colors/blk.tokens.css";
+
+/* Layout */
+@import "tokens/spacing/spacing.tokens.css";
+@import "tokens/sizing/sizing.tokens.css";
+@import "tokens/grids/grids.tokens.css";
+@import "tokens/breakpoints/breakpoints.tokens.css";
+
+/* Typography */
+@import "tokens/typography/typography.tokens.css";
+@import "tokens/fonts/fonts.tokens.css";
+@import "tokens/text/text.tokens.css";
+
+/* Appearance */
+@import "tokens/borders/borders.tokens.css";
+@import "tokens/effects/effects.tokens.css";
+@import "tokens/gradients/gradients.tokens.css";
+@import "tokens/opacity/opacity.tokens.css";
+@import "tokens/layers/layers.tokens.css";
+
+/* Motion */
+@import "tokens/motion/motion.tokens.css";
+@import "tokens/animation/animation.tokens.css";
+@import "tokens/transforms/transforms.tokens.css";
+
+/* Interaction */
+@import "tokens/interaction/interaction.tokens.css";
+
+/* Media */
+@import "tokens/audio/audio.tokens.css";
+@import "tokens/icons/icons.tokens.css";

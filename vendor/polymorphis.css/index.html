@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polymorphi.CSS — 8-bit Standard Distribution</title>
+<style>
+:root{--bg:#0a0a0f;--fg:#e8e8f0;--accent:#00aaff;--muted:#666680;--surface:#14141f;--border:#2a2a3f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace;background:var(--bg);color:var(--fg);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:960px;margin:0 auto;padding:2rem}
+header{text-align:center;padding:4rem 0;border-bottom:1px solid var(--border)}
+h1{font-size:3rem;font-weight:200;letter-spacing:-0.02em;margin-bottom:0.5rem}
+h1 span{color:var(--accent)}
+.tagline{color:var(--muted);font-size:1.1rem}
+.stats{display:flex;justify-content:center;gap:3rem;margin-top:2rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-value{font-size:2rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+section{padding:3rem 0;border-bottom:1px solid var(--border)}
+h2{font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;color:var(--fg)}
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:2rem;margin-bottom:1.5rem}
+.principle h3{color:var(--accent);font-size:1.1rem;margin-bottom:0.75rem}
+.principle p{color:var(--muted)}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;overflow-x:auto;font-size:0.9rem;line-height:1.8}
+code{font-family:'SF Mono',Monaco,Consolas,monospace}
+.token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.token-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem}
+.token-card h4{font-size:0.9rem;color:var(--accent);margin-bottom:0.5rem}
+.token-card p{font-size:0.8rem;color:var(--muted)}
+.files{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0.75rem}
+.files li{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0.75rem 1rem}
+.files a{display:block;font-family:monospace;font-size:0.85rem}
+footer{text-align:center;padding:3rem 0;color:var(--muted);font-size:0.9rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Polymorphi<span>.CSS</span></h1>
+<p class="tagline">8-bit Standard Distribution — Tokens Only, No Values</p>
+<div class="stats">
+<div class="stat"><div class="stat-value">69,908</div><div class="stat-label">Design Tokens</div></div>
+<div class="stat"><div class="stat-value">21</div><div class="stat-label">Categories</div></div>
+<div class="stat"><div class="stat-value">~440KB</div><div class="stat-label">Gzipped</div></div>
+</div>
+</header>
+<section>
+<h2>Architecture</h2>
+<div class="principle">
+<h3>TOKENS ONLY — NO VALUES</h3>
+<p>Every property value in the system is composed entirely from atomic token primitives. There are NO hardcoded values anywhere. All colors, sizes, spacing, typography, and effects are constructed by composing tokens from the substrate layer.</p>
+</div>
+<div class="principle">
+<h3>Substrate Layer</h3>
+<p>The foundational layer defines the atomic alphabet: letters (a-z, A-Z), digits (0-9), symbols (#, ., -, etc.), and units (px, em, rem, etc.). All higher-order tokens are compositions of these primitives.</p>
+</div>
+<div class="principle">
+<h3>Composition Example</h3>
+<pre><code>/* Token Definition */
+--pm-blu-base-80: var(--hsh)var(--n0)var(--n0)var(--n8)var(--n0)var(--c)var(--n0);
+
+/* Resolves To */
+#0080c0
+
+/* The color is COMPOSED from primitives, not hardcoded */</code></pre>
+</div>
+</section>
+<section>
+<h2>Token Categories</h2>
+<div class="token-grid">
+<div class="token-card"><h4>Colors</h4><p>14 palettes × 256 values</p></div>
+<div class="token-card"><h4>Spacing</h4><p>256-step primitives</p></div>
+<div class="token-card"><h4>Sizing</h4><p>256-step constraints</p></div>
+<div class="token-card"><h4>Grids</h4><p>CSS Grid system</p></div>
+<div class="token-card"><h4>Breakpoints</h4><p>8-tier responsive</p></div>
+<div class="token-card"><h4>Typography</h4><p>Font stacks, weights</p></div>
+<div class="token-card"><h4>Fonts</h4><p>Family declarations</p></div>
+<div class="token-card"><h4>Text</h4><p>Line height, spacing</p></div>
+<div class="token-card"><h4>Borders</h4><p>Width, style, radius</p></div>
+<div class="token-card"><h4>Effects</h4><p>Shadows, filters</p></div>
+<div class="token-card"><h4>Gradients</h4><p>Linear + radial</p></div>
+<div class="token-card"><h4>Opacity</h4><p>256-step alpha</p></div>
+<div class="token-card"><h4>Layers</h4><p>Z-index system</p></div>
+<div class="token-card"><h4>Motion</h4><p>Duration, easing</p></div>
+<div class="token-card"><h4>Animation</h4><p>Keyframe sequences</p></div>
+<div class="token-card"><h4>Transforms</h4><p>2D + 3D transforms</p></div>
+<div class="token-card"><h4>Interaction</h4><p>State primitives</p></div>
+<div class="token-card"><h4>Audio</h4><p>Media queries</p></div>
+<div class="token-card"><h4>Icons</h4><p>Icon dimensions</p></div>
+</div>
+</section>
+<section>
+<h2>Files</h2>
+<ul class="files">
+<li><a href="polymorphi.css">polymorphi.css</a></li>
+<li><a href="substrate.css">substrate.css</a></li>
+<li><a href="tokens.json">tokens.json</a></li>
+</ul>
+</section>
+<footer>
+<p>© 2025 Jason Wallace (Alexander-Chase) — MIT License</p>
+<p style="margin-top:0.5rem"><a href="https://github.com/polymophi-css/polymorphis.css">GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>
