@@ -1,6 +1,16 @@
-Got it — you want me to take the original scaffold you wrote (the JSON‑style spec for polymorphis.css + runtime modules) and build it out fully, adding the Markdown documentation, links, usage, and navigation so it’s a complete submission‑style package. Here’s how that looks when expanded into a README.markdown that integrates your original structure and adds the missing pieces:
-
-`markdown
+ # lik.nls — WC6 Link Index Kernel (Normalized Link Set)
+# generated_utc=2025-12-21T11:31:06Z
+# format=NLSv1
+# delimiter=|
+# fields=id|rel|href|title|media_type|status
+HOME|self|./index.html|HTML IO Home|text/html|informative
+SUBMISSION_README|contains|./submission/README.md|Submission Package|text/markdown|normative
+SPEC_WC6|contains|./specs/wc6/README.md|Core Specification (WC6)|text/markdown|normative
+SPEC_POLLEN|contains|./specs/pollen.js/README.md|Pollen.js|text/markdown|normative
+SPEC_NECTAR|contains|./specs/nectar.js/README.md|Nectar.js / NeutroJS|text/markdown|normative
+SPEC_MEAD|contains|./specs/mead.js/README.md|Mead.js|text/markdown|normative
+SPEC_POLYMORPHIS|contains|./specs/polymorphis.css/README.md|Polymorphis.css|text/markdown|normative
+SPEC_TOOLING
 
 Concurrent Web (WC6) — Polymorphis Theme + Runtime
 
@@ -205,19 +215,7 @@ This repository is a W3C-reviewable, navigation-first submission package for **C
 
 ## License
 
-# lik.nls — WC6 Link Index Kernel (Normalized Link Set)
-# generated_utc=2025-12-21T11:31:06Z
-# format=NLSv1
-# delimiter=|
-# fields=id|rel|href|title|media_type|status
-HOME|self|./index.html|HTML IO Home|text/html|informative
-SUBMISSION_README|contains|./submission/README.md|Submission Package|text/markdown|normative
-SPEC_WC6|contains|./specs/wc6/README.md|Core Specification (WC6)|text/markdown|normative
-SPEC_POLLEN|contains|./specs/pollen.js/README.md|Pollen.js|text/markdown|normative
-SPEC_NECTAR|contains|./specs/nectar.js/README.md|Nectar.js / NeutroJS|text/markdown|normative
-SPEC_MEAD|contains|./specs/mead.js/README.md|Mead.js|text/markdown|normative
-SPEC_POLYMORPHIS|contains|./specs/polymorphis.css/README.md|Polymorphis.css|text/markdown|normative
-SPEC_TOOLING|contains|./specs/tooling/README.md|Tooling / Compiler|text/markdown|normative
+|contains|./specs/tooling/README.md|Tooling / Compiler|text/markdown|normative
 TOOLING_COMPILER|contains|./tooling/compiler/README.md|Compiler|text/markdown|normative
 SPEC_CONFORMANCE|contains|./specs/conformance/README.md|Conformance / Security / Privacy|text/markdown|normative
 IMPLEMENTATIONS|contains|./implementations/README.md|Implementations (placeholders)|text/markdown|informative
