@@ -35,4 +35,32 @@ This repository is a W3C-reviewable, navigation-first submission package for **C
 
 ## License
 
+# lik.nls — WC6 Link Index Kernel (Normalized Link Set)
+# generated_utc=2025-12-21T11:31:06Z
+# format=NLSv1
+# delimiter=|
+# fields=id|rel|href|title|media_type|status
+HOME|self|./index.html|HTML IO Home|text/html|informative
+SUBMISSION_README|contains|./submission/README.md|Submission Package|text/markdown|normative
+SPEC_WC6|contains|./specs/wc6/README.md|Core Specification (WC6)|text/markdown|normative
+SPEC_POLLEN|contains|./specs/pollen.js/README.md|Pollen.js|text/markdown|normative
+SPEC_NECTAR|contains|./specs/nectar.js/README.md|Nectar.js / NeutroJS|text/markdown|normative
+SPEC_MEAD|contains|./specs/mead.js/README.md|Mead.js|text/markdown|normative
+SPEC_POLYMORPHIS|contains|./specs/polymorphis.css/README.md|Polymorphis.css|text/markdown|normative
+SPEC_TOOLING|contains|./specs/tooling/README.md|Tooling / Compiler|text/markdown|normative
+TOOLING_COMPILER|contains|./tooling/compiler/README.md|Compiler|text/markdown|normative
+SPEC_CONFORMANCE|contains|./specs/conformance/README.md|Conformance / Security / Privacy|text/markdown|normative
+IMPLEMENTATIONS|contains|./implementations/README.md|Implementations (placeholders)|text/markdown|informative
+LICENSE|contains|./LICENSE|License|text/plain|normative
+# graph — deterministic runtime surface ordering (high→low)
+WC6|module|./specs/wc6/README.md|Deterministic Projection Runtime|text/markdown|normative
+POLYMORPHIS|depends_on|./specs/wc6/README.md|CSS semantic surface for deterministic projection|text/markdown|normative
+MEAD|depends_on|./specs/wc6/README.md|Records/manifest compilation and IO|text/markdown|normative
+NECTAR|depends_on|./specs/wc6/README.md|Executive Function + Atomic Controller orchestration|text/markdown|normative
+POLLEN|depends_on|./specs/wc6/README.md|Record ingestion + normalisation|text/markdown|normative
+POLLEN|depends_on|./specs/nectar.js/README.md|Feeds deterministic controller pipeline|text/markdown|normative
+NECTAR|depends_on|./specs/mead.js/README.md|Consumes compiled manifests and records|text/markdown|normative
+NECTAR|depends_on|./specs/polymorphis.css/README.md|Applies semantic tokens during projection|text/markdown|normative
+
+
 See LICENSE (copyright, all rights reserved, submission evaluation only).
