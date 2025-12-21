@@ -19,7 +19,7 @@ A conforming WC6 implementation MUST implement:
 
 A conforming module implementation MUST pass:
 
-- Determinism tests (repeat runs yield identical output hashes)
+- Determinism tests (repeat run output hash stable)
 - Integrity tests (invalid IDs rejected)
 - Scheduling tests (policy-consistent ordering)
 - Audit tests (raw literals detected where disallowed)
