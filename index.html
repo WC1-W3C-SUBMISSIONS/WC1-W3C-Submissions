@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Concurrent Web (WC6) · Submission IO Home</title>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Web Concurrency 6.0 · Full Specifications Deck</title>
 <style>
 :root{--bg:#0d0d0d;--fg:#ffffff;--muted:#bfbfbf;--card:#121212;--border:#2a2a2a;--accent:#ae9461;--link:#d7c6a3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;--font:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial}
 *{box-sizing:border-box}
@@ -25,56 +25,135 @@ a:hover{text-decoration:underline}
 .wc6-head{position:sticky;top:0;z-index:5;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:16px}
 .wc6-h1{margin:0;font-size:20px;font-weight:950;letter-spacing:.2px}
 .wc6-meta{margin:6px 0 0 0;color:var(--muted);font-size:12.5px}
+.wc6-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wc6-btn{appearance:none;border:1px solid rgba(174,148,97,.65);background:rgba(174,148,97,.10);color:var(--fg);font-weight:900;border-radius:12px;padding:9px 12px;cursor:pointer}
+.wc6-btn:hover{background:rgba(174,148,97,.16)}
+.wc6-btn:active{transform:translateY(1px)}
+.wc6-btn2{border:1px solid var(--border);background:rgba(0,0,0,.25)}
+.wc6-btn2:hover{background:rgba(0,0,0,.35)}
 .wc6-sec{padding:16px 0;border-top:1px solid rgba(42,42,42,.65)}
 .wc6-sec:first-of-type{border-top:none}
 .wc6-sec h2{margin:0 0 10px 0;font-size:16px;font-weight:950}
+.wc6-sec h3{margin:14px 0 8px 0;font-size:14px;font-weight:950;color:var(--fg)}
 .wc6-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
 .wc6-ul{margin:10px 0 0 18px;color:var(--fg)}
 .wc6-ul li{margin:6px 0}
 .wc6-inline{font-family:var(--mono);font-size:12.5px;padding:1px 6px;border:1px solid var(--border);border-radius:8px;background:rgba(0,0,0,.25)}
 .wc6-pre{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;border:1px solid var(--border);border-radius:12px;padding:10px;background:rgba(0,0,0,.35);margin:10px 0 0 0;overflow-wrap:anywhere}
+.wc6-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
+.wc6-table thead th{background:rgba(0,0,0,.35)}
+.wc6-table th,.wc6-table td{padding:10px 10px;border-bottom:1px solid rgba(42,42,42,.65);vertical-align:top;text-align:left}
+.wc6-table tr:last-child td{border-bottom:none}
+.wc6-badge{display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid rgba(174,148,97,.65);background:rgba(174,148,97,.10);font-family:var(--mono);font-size:11.5px}
+.wc6-small{color:var(--muted);font-size:12.5px}
+.wc6-callout{border:1px solid rgba(174,148,97,.75);background:rgba(174,148,97,.08);border-radius:14px;padding:12px}
+.wc6-hr{height:1px;background:rgba(42,42,42,.65);border:0;margin:14px 0}
 @media (max-width:980px){.wc6-shell{grid-template-columns:1fr}.wc6-side{position:relative;height:auto}.wc6-main{padding:16px}.wc6-head{position:relative}}
-@media print{body{background:#ffffff;color:#000000}.wc6-side{display:none}.wc6-main{max-width:none;padding:0.65in}.wc6-head{position:relative;border:none;background:transparent;backdrop-filter:none;margin-bottom:10px;padding:0}.wc6-card{border:1px solid #000;background:transparent}.wc6-inline{border:1px solid #000;background:transparent}}
+@media print{body{background:#ffffff;color:#000000}.wc6-side{display:none}.wc6-main{max-width:none;padding:0.65in}.wc6-head{position:relative;border:none;background:transparent;backdrop-filter:none;margin-bottom:10px;padding:0}.wc6-actions{display:none}.wc6-card{border:1px solid #000;background:transparent}.wc6-table{border:1px solid #000}.wc6-table th,.wc6-table td{border-bottom:1px solid #000}.wc6-inline{border:1px solid #000;background:transparent}}
 </style>
 </head>
 <body>
-<div class="wc6-shell">
-  <aside class="wc6-side">
-    <div class="wc6-brand">
-      <h1 class="wc6-t">Concurrent Web · WC6</h1>
-      <p class="wc6-sub">W3C Submission IO · Pollen.js · Nectar.js/NeutroJS · Mead.js · Polymorphis.css</p>
-      <div class="wc6-pill"><span class="wc6-dot"></span><span>Generated </span></div>
-    </div>
-    <nav class="wc6-nav" aria-label="Navigation">
-      <a href="./index.html" data-active="1">Home</a>
-      <a href="./docs/core.html" data-active="0">WC6 Core</a>
-      <a href="./docs/pollen.html" data-active="0">Pollen.js</a>
-      <a href="./docs/nectar.html" data-active="0">Nectar.js/NeutroJS</a>
-      <a href="./docs/mead.html" data-active="0">Mead.js</a>
-      <a href="./docs/polymorphis.html" data-active="0">Polymorphis.css</a>
-      <a href="./docs/tooling.html" data-active="0">Tooling / Compiler</a>
-      <a href="./docs/conformance.html" data-active="0">Conformance</a>
-      <a href="./docs/appendix.html" data-active="0">Appendix</a>
-    </nav>
-  </aside>
-  <main class="wc6-main">
-    <header class="wc6-head">
-      <h2 class="wc6-h1">Concurrent Web (WC6) · Submission IO Home</h2>
-      <p class="wc6-meta">Deterministic runtime from normalised manifests · Executive Function admission · Atomic Controller scheduling · Token-first styling.</p>
-    </header>
-    <section class="wc6-sec">
-  <div class="wc6-card">
-    <p><strong>Concurrent Web / Web Concurrency 6.0 (WC6)</strong> is a deterministic web runtime architecture where complete web surfaces are rendered as deterministic projections from <span class="wc6-inline">normalised JSON manifests</span> composed of immutable, ID-addressed records.</p>
-    <ul class="wc6-ul">
-      <li><strong>Specs:</strong> <a href="./specs/README.md">./specs/README.md</a></li>
-      <li><strong>Submission package:</strong> <a href="./submission/README.md">./submission/README.md</a></li>
-      <li><strong>Compiler IO:</strong> <a href="./tooling/compiler/index.html">./tooling/compiler/index.html</a></li>
-      <li><strong>Implementations (blank):</strong> <a href="./implementations/README.md">./implementations/README.md</a></li>
-    </ul>
-    <p class="wc6-meta">Repo contract: Markdown is canonical; implementation files are placeholders in this scaffold.</p>
-  </div>
-</section>
-  </main>
+<div class='wc6-shell'>
+<aside class='wc6-side'>
+<div class='wc6-brand'>
+<p class='wc6-t'>Web Concurrency 6.0 · Full Specs</p>
+<p class='wc6-sub'>The Normalized Web · Pollen.js · Nectar.js/NeutroJS · Mead.js · Polymorphi.css</p>
+<div class='wc6-pill'><span class='wc6-dot'></span><span>Generated December 19, 2025</span></div>
 </div>
+<nav class='wc6-nav' aria-label='Deck navigation'><a href='#wc6-core'>§1 Web Concurrency 6.0 Specification</a><a href='#wc6-crosswalk'>§2 Legacy → WC6 Crosswalk</a><a href='#pollen'>§3 Pollen.js Specification</a><a href='#nectar'>§4 Nectar.js / NeutroJS Specification</a><a href='#mead'>§5 Mead.js Specification</a><a href='#polymorphi'>§6 Polymorphi.css Specification</a><a href='#tooling'>§7 Tooling Specification</a><a href='#conformance'>§8 Conformance, Security, Privacy</a><a href='#appendix-fulltext'>§9 Appendix Submission Text</a></nav>
+</aside>
+<main class='wc6-main'>
+<header class='wc6-head'>
+<p class='wc6-h1'>Web Concurrency 6.0 · Full Specifications</p>
+<p class='wc6-meta'>Deterministic web runtime from normalised JSON manifests · executive function admission · atomic controller scheduling · token-first styling.</p>
+<div class='wc6-actions'>
+<button class='wc6-btn' id='wc6ExportPdfBtn' type='button'>Export PDF</button>
+<button class='wc6-btn wc6-btn2' id='wc6PrintBtn' type='button'>Print</button>
+<button class='wc6-btn wc6-btn2' id='wc6TopBtn' type='button'>Top</button>
+</div>
+<p class='wc6-small'><strong>PDF:</strong> Use Export PDF (Print → Save as PDF) to generate a PDF from this deck.</p>
+</header>
+<section id='wc6-core' class='wc6-sec'><h2>§1 Web Concurrency 6.0 Specification (Core)</h2><div class='wc6-card'><p><strong>Web Concurrency 6.0</strong> is a deterministic web runtime architecture that renders a complete website as a projection from a <em>normalised JSON manifest</em>. The runtime is defined as a three-stage pipeline (<span class='wc6-inline'>Pollen</span> → <span class='wc6-inline'>Nectar</span> → <span class='wc6-inline'>Mead</span>) governed by an <span class='wc6-inline'>Executive Function</span> (Atomic Controller) that enforces ID discipline, scheduling, cancellation, and determinism at the boundary of the browser runtime.</p><p>This deck is written in a JSR-style format (package + states + class/module specifications + conformance language) but names and scope are explicitly web-first: <strong>Web Concurrency 6.0 / The Normalized Web</strong>.</p><h3>1. Terminology</h3><table class='wc6-table'><thead><tr><th>Term</th><th>Meaning (normative)</th><th>Notes</th></tr></thead><tbody><tr><td><span class='wc6-inline'>Manifest</span></td><td>A JSON document describing DOM, styles, assets, events, and schedules as normalised records.</td><td>Source of truth; deterministic projection target.</td></tr><tr><td><span class='wc6-inline'>Record</span></td><td>An immutable, ID-addressed unit inside a manifest (node, style rule, event binding, task, schedule).</td><td>All records MUST have stable IDs.</td></tr><tr><td><span class='wc6-inline'>ID</span></td><td>A stable identifier derived from normalisation rules; used for addressing, ordering, and replay.</td><td>IDs MUST be deterministic under equal inputs.</td></tr><tr><td><span class='wc6-inline'>Executive Function</span></td><td>The single controlling entry/exit for execution; validates IDs, admits work, and terminates invalid instances.</td><td>Legacy name: sovereign function (deprecated).</td></tr><tr><td><span class='wc6-inline'>Atomic Controller</span></td><td>A controller implementing atomic admission, scheduling, cancellation, and completion semantics for tasks.</td><td>Maps to java.util.concurrent patterns at concept level.</td></tr><tr><td><span class='wc6-inline'>Determinism</span></td><td>Given equivalent inputs, outputs MUST be byte-for-byte equivalent, modulo permitted nondeterministic surfaces explicitly marked.</td><td>By default, nondeterminism is disallowed.</td></tr></tbody></table><h3>2. Principles</h3><ul class='wc6-ul'><li><strong>One door:</strong> All runtime activity MUST enter through the Executive Function and exit through it.</li><li><strong>No hidden state:</strong> State MUST be representable as records (or derived from them).</li><li><strong>ID discipline:</strong> Any record without a valid ID MUST be rejected or normalised before admission.</li><li><strong>Replayability:</strong> A manifest MUST be replayable into equivalent DOM output (Mead projection).</li><li><strong>Concurrency safety:</strong> Task lifecycles MUST be explicit; cancellation and termination MUST be first-class.</li><li><strong>Token-first styling:</strong> Style values SHOULD be expressed as tokens (CSS custom properties) rather than raw literals.</li></ul><h3>3. States</h3><table class='wc6-table'><thead><tr><th>Execution State</th><th>Definition</th><th>Allowed transitions</th></tr></thead><tbody><tr><td><span class='wc6-badge'>INIT</span></td><td>Runtime bootstrapping; registries empty; no tasks running.</td><td>INIT → READY</td></tr><tr><td><span class='wc6-badge'>READY</span></td><td>Executive Function ready to accept manifest and schedule tasks.</td><td>READY → RUNNING | READY → HALTED</td></tr><tr><td><span class='wc6-badge'>RUNNING</span></td><td>Tasks admitted; scheduling active; Mead projection may be in progress.</td><td>RUNNING → QUIESCENT | RUNNING → HALTED</td></tr><tr><td><span class='wc6-badge'>QUIESCENT</span></td><td>No runnable tasks; stable output; awaiting new manifest or events.</td><td>QUIESCENT → RUNNING | QUIESCENT → HALTED</td></tr><tr><td><span class='wc6-badge'>HALTED</span></td><td>Execution terminated (invalid ID, security violation, or explicit stop).</td><td>HALTED is terminal</td></tr></tbody></table><table class='wc6-table'><thead><tr><th>Task State</th><th>Definition</th><th>Allowed transitions</th></tr></thead><tbody><tr><td><span class='wc6-badge'>NEW</span></td><td>Declared but not yet admitted.</td><td>NEW → ADMITTED | NEW → CANCELLED</td></tr><tr><td><span class='wc6-badge'>ADMITTED</span></td><td>Validated by Executive Function; placed into scheduling domain.</td><td>ADMITTED → RUNNABLE | ADMITTED → CANCELLED</td></tr><tr><td><span class='wc6-badge'>RUNNABLE</span></td><td>Eligible to run given scheduler rules.</td><td>RUNNABLE → RUNNING | RUNNABLE → CANCELLED</td></tr><tr><td><span class='wc6-badge'>RUNNING</span></td><td>Executing; may emit patches; may enqueue dependent tasks.</td><td>RUNNING → COMPLETED | RUNNING → FAILED | RUNNING → CANCELLED</td></tr><tr><td><span class='wc6-badge'>COMPLETED</span></td><td>Completed successfully; outputs committed atomically.</td><td>terminal</td></tr><tr><td><span class='wc6-badge'>FAILED</span></td><td>Failed with error; error record emitted.</td><td>terminal (unless policy allows retry record)</td></tr><tr><td><span class='wc6-badge'>CANCELLED</span></td><td>Cancelled by policy, user, or termination.</td><td>terminal</td></tr></tbody></table><h3>4. Manifest Model</h3><p>The manifest is the single source of truth. A conforming manifest MUST conform to this record model (simplified schema shown):</p><pre class='wc6-pre'><code data-lang=json>{
+  &quot;wc6&quot;: &quot;6.0&quot;,
+  &quot;meta&quot;: {
+    &quot;id&quot;: &quot;wc6:manifest:&lt;id&gt;&quot;,
+    &quot;created&quot;: &quot;ISO-8601&quot;,
+    &quot;author&quot;: &quot;Jason Alexander Chase&quot;
+  },
+  &quot;records&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;n:&lt;id&gt;&quot;,
+        &quot;tag&quot;: &quot;div&quot;,
+        &quot;attrs&quot;: {
+          &quot;id&quot;: &quot;...&quot;
+        },
+        &quot;children&quot;: [
+          &quot;n:...&quot;
+        ],
+        &quot;text&quot;: null
+      }
+    ],
+    &quot;styles&quot;: [
+      {
+        &quot;id&quot;: &quot;s:&lt;id&gt;&quot;,
+        &quot;selector&quot;: &quot;.x&quot;,
+        &quot;decl&quot;: {
+          &quot;color&quot;: &quot;var(--t-...)&quot;,
+          &quot;padding&quot;: &quot;var(--t-...)&quot;
+        },
+        &quot;order&quot;: 0
+      }
+    ],
+    &quot;events&quot;: [
+      {
+        &quot;id&quot;: &quot;e:&lt;id&gt;&quot;,
+        &quot;target&quot;: &quot;n:&lt;id&gt;&quot;,
+        &quot;type&quot;: &quot;click&quot;,
+        &quot;handler&quot;: &quot;t:&lt;taskId&gt;&quot;,
+        &quot;options&quot;: {
+          &quot;capture&quot;: false
+        }
+      }
+    ],
+    &quot;tasks&quot;: [
+      {
+        &quot;id&quot;: &quot;t:&lt;id&gt;&quot;,
+        &quot;kind&quot;: &quot;mead.patch&quot;,
+        &quot;state&quot;: &quot;NEW&quot;,
+        &quot;deps&quot;: [],
+        &quot;payload&quot;: {}
+      }
+    ],
+    &quot;schedules&quot;: [
+      {
+        &quot;id&quot;: &quot;sch:&lt;id&gt;&quot;,
+        &quot;policy&quot;: &quot;fifo&quot;,
+        &quot;maxConcurrency&quot;: 1,
+        &quot;queue&quot;: [
+          &quot;t:&lt;id&gt;&quot;
+        ]
+      }
+    ]
+  },
+  &quot;tokens&quot;: {
+    &quot;namespace&quot;: &quot;polymorphi&quot;,
+    &quot;values&quot;: [
+      {
+        &quot;id&quot;: &quot;t:&lt;id&gt;&quot;,
+        &quot;cssVar&quot;: &quot;--t-...&quot;,
+        &quot;value&quot;: &quot;#ae9461&quot;,
+        &quot;layer&quot;: &quot;primitive&quot;
+      }
+    ]
+  }
+}</code></pre></div></section><section id='wc6-crosswalk' class='wc6-sec'><h2>§2 Legacy → WC6 Crosswalk (Deprecated Naming)</h2><div class='wc6-card'><p>This crosswalk exists to migrate older nomenclature to Web Concurrency 6.0 terminology. It is provided for continuity only; the current surface MUST use WC6 terms.</p><table class='wc6-table'><thead><tr><th>Legacy concept</th><th>Web Concurrency 6.0 term</th><th>Operational meaning</th></tr></thead><tbody><tr><td>Sovereign (function)</td><td>Executive Function</td><td>Single entry/exit for runtime; validates IDs; owns admit/terminate.</td></tr><tr><td>Sovereign Compiler</td><td>Nectar Compiler (Tooling)</td><td>Compile HTML/DOM into encrypted token sequences and self-unlocking output.</td></tr><tr><td>Registry</td><td>Record Registry / Token Registry</td><td>ID-indexed stores for records and tokens.</td></tr><tr><td>Manifest projection</td><td>Deterministic Mead Projection</td><td>Manifest → DOM output with deterministic ordering.</td></tr><tr><td>Tokens</td><td>Polymorphi Tokens (CSS variables)</td><td>No raw literals; styles referenced by token IDs.</td></tr></tbody></table></div></section><section id='pollen' class='wc6-sec'><h2>§3 Pollen.js Specification (Extraction)</h2><div class='wc6-card'><p><strong>Pollen.js</strong> defines the extraction phase. It reads an existing web surface (DOM + CSSOM + event bindings + runtime hints) and emits a <span class='wc6-inline'>Normalised Manifest</span> composed of ID-addressed records.</p><p>Pollen MUST be able to operate in two modes: <strong>snapshot</strong> (one-time extraction) and <strong>stream</strong> (incremental extraction producing patches). In all cases, extraction MUST obey deterministic ordering and normalization rules.</p><h3>1. Public API</h3><table class='wc6-table'><thead><tr><th>Function</th><th>Signature</th><th>Determinism rules</th></tr></thead><tbody><tr><td>extractDOM</td><td>extractDOM(rootNode, options) → NodeRecord[]</td><td>Traversal MUST be stable; attribute ordering MUST be normalized; text nodes MUST be preserved as records.</td></tr><tr><td>extractCSS</td><td>extractCSS(styleSheets, options) → StyleRecord[]</td><td>Rules MUST be emitted in stable order; declarations MUST be normalized; raw literals SHOULD be tokenized where possible.</td></tr><tr><td>extractEvents</td><td>extractEvents(rootNode, options) → EventRecord[]</td><td>Only declared bindings are emitted; handlers referenced by task IDs.</td></tr><tr><td>buildManifest</td><td>buildManifest({nodes, styles, events, tokens, meta}) → Manifest</td><td>All record arrays MUST be stable-sorted by ID then order fields.</td></tr><tr><td>diff</td><td>diff(prevManifest, nextManifest) → Patch[]</td><td>Diff MUST be deterministic; patch ordering MUST be stable.</td></tr></tbody></table><h3>2. Record Structures</h3><pre class='wc6-pre'><code data-lang=text>NodeRecord = { id, tag, attrs, children, text? }
+StyleRecord = { id, selector, decl, order }
+EventRecord = { id, target, type, handler, options? }
+Manifest = { wc6, meta, records:{nodes,styles,events,tasks,schedules}, tokens }</code></pre><h3>3. Normalization Rules</h3><ul class='wc6-ul'><li>DOM nodes MUST be represented as records with stable <span class='wc6-inline'>id</span>, <span class='wc6-inline'>tag</span>, <span class='wc6-inline'>attrs</span>, <span class='wc6-inline'>children</span>, and optional <span class='wc6-inline'>text</span>.</li><li>Attribute names MUST be lowercased where HTML defines them case-insensitively; attribute order MUST be canonical (lexicographic).</li><li>Whitespace normalization MUST be explicit and configurable; default is <strong>preserve</strong>.</li><li>CSS rules MUST be emitted in a stable canonical order; declarations MUST be canonicalized (property name lowercase, no duplicates, last-wins resolved into one value).</li><li>Event records MUST reference target node IDs and task IDs; inline JS strings SHOULD NOT be emitted as handlers.</li></ul></div></section><section id='nectar' class='wc6-sec'><h2>§4 Nectar.js / NeutroJS Specification (Transformation + Executive Function)</h2><div class='wc6-card'><p><strong>Nectar.js (NeutroJS)</strong> defines the transformation and control plane. It hosts the <span class='wc6-inline'>Executive Function</span> and <span class='wc6-inline'>Atomic Controller</span>, admits manifests and tasks, schedules execution, applies policies, and commits outputs atomically.</p><p>Nectar aligns conceptually with <span class='wc6-inline'>java.util.concurrent</span> patterns, translated to the web substrate: explicit states, executors, atomic admission, cancellation, scheduling, and completion semantics.</p><h3>1. Types &amp; Classes</h3><table class='wc6-table'><thead><tr><th>Class / Type</th><th>Role</th><th>Key methods (normative)</th></tr></thead><tbody><tr><td>Executor</td><td>Owns the execution loop; mediates between schedule and runnable tasks.</td><td>constructor(manifest); submit(task); shutdown(); awaitQuiescence();</td></tr><tr><td>AtomicController</td><td>Validates IDs; performs atomic admit/commit; enforces termination policy.</td><td>admit(record|task); commit(patch); terminate(reason); snapshot();</td></tr><tr><td>Task</td><td>Unit of work; produces patches; has explicit state machine.</td><td>run(ctx); cancel(reason); toRecord();</td></tr><tr><td>Schedule</td><td>Defines policy (fifo, priority, time-sliced) and concurrency limits.</td><td>enqueue(taskId); dequeue(); next();</td></tr></tbody></table><h3>2. Public API</h3><table class='wc6-table'><thead><tr><th>Surface</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>Module</td><td>Nectar.bootstrap(manifest)</td><td>Creates executor + controller; returns runtime handle.</td></tr><tr><td>Module</td><td>Nectar.admit(manifestOrPatch)</td><td>Validates and admits manifest or patch atomically.</td></tr><tr><td>Module</td><td>Nectar.dispatch(eventRecord)</td><td>Maps event → task; enqueues into schedule.</td></tr><tr><td>Runtime</td><td>runtime.run()</td><td>Transitions READY→RUNNING; begins scheduling.</td></tr><tr><td>Runtime</td><td>runtime.halt(reason)</td><td>Transitions to HALTED; cancels runnable/running tasks.</td></tr><tr><td>Runtime</td><td>runtime.snapshot()</td><td>Returns deterministic snapshot record (for auditing / replay).</td></tr></tbody></table><h3>3. Admission / Commit Rules</h3><ul class='wc6-ul'><li>Admission MUST validate: schema, ID format, uniqueness, and reference integrity (all referenced IDs exist).</li><li>Commit MUST be atomic: either all patches apply and state transitions finalize, or none apply and a failure record is emitted.</li><li>Cancellation MUST be monotonic: once CANCELLED, a task MUST NOT re-enter RUNNABLE.</li><li>Scheduling MUST respect <span class='wc6-inline'>maxConcurrency</span> and MUST be deterministic under equal queues and equal time slices.</li><li>Termination MUST be enforceable: invalid ID, schema violation, or forbidden side-effect MUST force HALTED and emit a termination record.</li></ul><h3>4. Snapshot</h3><pre class='wc6-pre'><code data-lang=text>Snapshot = { id, execState, admitted:{manifestId, hash}, time, queues:{...}, completed:[...], failed:[...], cancelled:[...], outputHash }</code></pre></div></section><section id='mead' class='wc6-sec'><h2>§5 Mead.js Specification (Deterministic Projection)</h2><div class='wc6-card'><p><strong>Mead.js</strong> defines the deterministic projection phase. Given a manifest (or a patch set), Mead produces DOM output and applies updates in a stable, replayable order.</p><p>Mead MUST be able to render from an empty document, or reconcile against an existing DOM, but reconciliation MUST be deterministic and MUST not depend on hidden runtime state.</p><h3>1. Public API</h3><table class='wc6-table'><thead><tr><th>Function</th><th>Signature</th><th>Determinism rules</th></tr></thead><tbody><tr><td>render</td><td>render(manifest, targetRoot, options) → RenderResult</td><td>Node creation order MUST follow manifest record order; attribute setting MUST be canonical; styles injected in stable order.</td></tr><tr><td>applyPatches</td><td>applyPatches(patches, targetRoot, options) → ApplyResult</td><td>Patch ordering MUST be stable; conflicts resolved by deterministic policy (last-wins within same patch group).</td></tr><tr><td>hydrate</td><td>hydrate(targetRoot, manifest) → HydrationResult</td><td>Hydration MUST map DOM nodes to node IDs deterministically; mismatches MUST emit error records.</td></tr><tr><td>serialize</td><td>serialize(targetRoot, options) → Serialized</td><td>Serialization MUST be stable; used for audit/replay hashes.</td></tr></tbody></table><h3>2. Projection Rules</h3><ul class='wc6-ul'><li>DOM output MUST be derived exclusively from records (nodes/styles) and allowed runtime options.</li><li>Mead MUST NOT fetch external resources unless explicitly represented as records and permitted by policy.</li><li>Style application MUST be token-first: declarations SHOULD use CSS variables; raw literals MAY exist only when explicitly marked as primitive-layer constants.</li><li>Event binding MUST reference task IDs and be installed deterministically (stable traversal).</li></ul></div></section><section id='polymorphi' class='wc6-sec'><h2>§6 Polymorphi.css Specification (Token Library)</h2><div class='wc6-card'><p><strong>Polymorphi.css</strong> is a token library for the web substrate: styling is expressed as references to token IDs rather than hard-coded values.</p><p>Tokens are delivered as CSS custom properties (<span class='wc6-inline'>var(--t-...)</span>). Tokens may be derived from primitive layers (ASCII primitive set, sub-primitive layers) and composed into semantic layers (components, roles, states).</p><h3>1. Token Model</h3><table class='wc6-table'><thead><tr><th>Layer</th><th>Definition</th><th>Examples</th></tr></thead><tbody><tr><td>Primitive</td><td>Direct constants; smallest addressable values.</td><td>glyph, unit, base color, timing quantum</td></tr><tr><td>Sub-Primitive</td><td>Composed primitives with canonical meaning.</td><td>spacing step, radius step, shadow step</td></tr><tr><td>Semantic</td><td>Meaningful roles applied to UI semantics.</td><td>button.bg, card.border, text.muted</td></tr><tr><td>Programmatic</td><td>Generated tokens from rules; still stable IDs.</td><td>scale(n), tone(n), depth(n)</td></tr></tbody></table><h3>2. Token Rules</h3><ul class='wc6-ul'><li>All tokens MUST have stable IDs and MUST map to exactly one CSS variable name within a namespace.</li><li>Token values SHOULD be immutable once published; if values must change, publish a new token ID.</li><li>Components MUST reference tokens; components SHOULD NOT embed raw literals.</li><li>Compression claims are out of scope for conformance; the spec constrains determinism and addressing, not storage format.</li><li>Implementations SHOULD provide a token resolver that maps semantic tokens to primitive tokens deterministically.</li></ul><h3>3. Surfaces</h3><table class='wc6-table'><thead><tr><th>Surface</th><th>Name</th><th>Definition</th></tr></thead><tbody><tr><td>CSS</td><td>--t-&lt;id&gt;</td><td>CSS variable holding a token value.</td></tr><tr><td>JS</td><td>Polymorphi.resolve(tokenId) → cssVar</td><td>Deterministically maps token IDs to CSS variable names.</td></tr><tr><td>JS</td><td>Polymorphi.bind(root, map)</td><td>Applies a token map to a DOM root (for themes / palettes).</td></tr><tr><td>JS</td><td>Polymorphi.audit(root)</td><td>Finds raw literals; emits audit records.</td></tr></tbody></table><h3>4. Example</h3><pre class='wc6-pre'><code data-lang=css>:root{--t-color-accent:#ae9461;--t-bg-0:#0d0d0d;--t-fg-0:#ffffff} .card{background:var(--t-bg-0);color:var(--t-fg-0);border:1px solid var(--t-color-accent)}</code></pre></div></section><section id='tooling' class='wc6-sec'><h2>§7 Tooling Specification (Nectar Compiler)</h2><div class='wc6-card'><p><strong>Nectar Compiler</strong> is a tooling surface that compiles an input web document into an ID-indexed, optionally encrypted token sequence and emits a self-unlocking output artifact. This is tooling, not runtime: runtime conformance remains Pollen/Nectar/Mead.</p><p>The compiler MUST preserve determinism: given identical input, it MUST generate identical record ordering and identical token sequences (for the same keying policy).</p><h3>1. Pipeline</h3><table class='wc6-table'><thead><tr><th>Phase</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Parse</td><td>HTML / DOM snapshot</td><td>Node and style candidates</td></tr><tr><td>Normalize</td><td>Candidates + rules</td><td>Stable records with IDs</td></tr><tr><td>Tokenize</td><td>Style literals + token registry</td><td>Token references + token map</td></tr><tr><td>(Optional) Encrypt</td><td>Token sequences + key policy</td><td>Encrypted payload records</td></tr><tr><td>Emit</td><td>Records + payload</td><td>Self-unlocking HTML artifact + manifest</td></tr></tbody></table><h3>2. Tooling Rules</h3><ul class='wc6-ul'><li>Encryption is optional and MUST be explicit; when used, it MUST be represented as records and MUST not change determinism under a fixed key.</li><li>Autogenesis output MUST be auditable: it MUST include manifest ID and output hash.</li><li>Any legacy naming in UI MUST be removed; surface must read Web Concurrency 6.0 terminology only.</li></ul></div></section><section id='conformance' class='wc6-sec'><h2>§8 Conformance, Security, Privacy</h2><div class='wc6-card'><h3>1. Conformance</h3><p>The words <strong>MUST</strong>, <strong>SHOULD</strong>, and <strong>MAY</strong> are to be interpreted as normative requirements.</p><p>A conforming Web Concurrency 6.0 implementation MUST implement: (a) manifest record model, (b) ID discipline, (c) executive function admission/termination, (d) task state machine, (e) deterministic Mead projection, and (f) a token-first styling surface.</p><p>A conforming module implementation MUST pass: (1) determinism tests (repeat runs yield identical output hashes), (2) integrity tests (invalid IDs rejected), (3) scheduling tests (policy-consistent ordering), (4) audit tests (raw literals detected where disallowed).</p><h3>2. Security</h3><ul class='wc6-ul'><li>Implementations MUST provide a policy boundary for side-effects (network, storage, timers). Any forbidden side-effect MUST trigger termination.</li><li>Manifests MUST be validated before execution; schema violations MUST not be executed.</li><li>Event dispatch MUST not execute arbitrary strings; handlers MUST be task IDs referencing declared tasks.</li><li>Optional encryption tooling MUST not hide auditability: manifest IDs and output hashes MUST remain visible.</li></ul><h3>3. Privacy</h3><ul class='wc6-ul'><li>Extraction (Pollen) SHOULD default to excluding private user data unless explicitly requested.</li><li>Manifests SHOULD not contain raw PII; if included, it MUST be marked and governed by policy.</li><li>Snapshots and logs SHOULD be minimised and controllable.</li></ul></div></section><section id='appendix-fulltext' class='wc6-sec'><h2>§9 Appendix: W3C Submission Text (Preserved)</h2><div class='wc6-card'><p><strong>Sir Tim, Seth, and W3C Leadership,</strong> Please accept this corrected version of my previous message.</p><p>3.7KB. Complete runtime. Zero dependencies. 99.16% compression.</p><p>Websites as deterministic projections from normalised JSON manifests. Browser namespace extraction — no external fetches.</p><p>Atomic controller pattern independently converging with Doug Lea's <span class='wc6-inline'>java.util.concurrent</span>. No framework. No build step. No version 2.0.</p><p>This is Web 6.0. It cannot be further reduced. It cannot be updated because it already implements W3C primitives at their boundary.</p><p><strong>The stack:</strong> Pollen.js — collection/normalisation; Nectar.js — transformation/atomic controller; Mead.js — deterministic DOM output; Polymorphi.css — 10.6 million token library, 99.52% compression.</p><p>I studied under Professor Doug Lea at SUNY Oswego. He taught me polymorphism. I applied it to the web. His work lives in binary; mine lives in ASCII primitives — 96 characters, the complete signed set. Same architectural bones, different substrate. The convergence was independent. The pattern is fundamental.</p><p>I am a twice exceptional autistic savant. Accuracy at every step was not optional — it was neurological necessity. Every primitive, every token, every boundary was verified before moving forward. The architecture works because it was built with the kind of precision that my neurology demands.</p><p>I have working models already. They run. They may not even require compilation — the browser is the runtime.</p><p>I am a 100% disabled combat veteran (3rd Squadron, 7th Cavalry, Task Force Garry Owen). Financially independent. I require nothing — no funding, no position, no recognition. I am offering this architecture for Consortium evaluation and potential standardisation consideration.</p><p>Private repository secured. Copyright established. Structured for AI engine integration via browser namespaces. Ready for technical review by the TAG or any working group you designate.</p><p>Call or write. I will demonstrate.</p><p><strong>Respectfully,</strong> Jason Alexander Chase · Baker City, Oregon · Independent Researcher · Combat Veteran, U.S. Army</p><h3>Delivery Failure Notice</h3><pre class='wc6-pre'><code data-lang=text>550 Unrouteable address
+Address not found: philippe@w3.org</code></pre></div></section>
+</main>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{/**init*/const q=(s)=>document.querySelector(s);/**q*/const qa=(s)=>Array.from(document.querySelectorAll(s));/**qa*/const links=qa('.wc6-nav a');/**links*/const setActive=(id)=>{for(let i=0;i<links.length;i++){const a=links[i];a.dataset.active=(a.getAttribute('href')==='#'+id?'1':'0');}};/**setActive*/const obs=new IntersectionObserver((entries)=>{for(let i=0;i<entries.length;i++){const e=entries[i];if(e.isIntersecting){setActive(e.target.id);break;}}},{root:null,rootMargin:'-25% 0px -65% 0px',threshold:0});/**obs*/const secs=qa('.wc6-sec');/**secs*/for(let i=0;i<secs.length;i++){obs.observe(secs[i]);}/**observe*/setActive((location.hash||'#wc6-core').slice(1));/**initActive*/const exportBtn=q('#wc6ExportPdfBtn');/**exportBtn*/const printBtn=q('#wc6PrintBtn');/**printBtn*/const topBtn=q('#wc6TopBtn');/**topBtn*/if(exportBtn){exportBtn.addEventListener('click',()=>{/**export*/window.print();});}/**bindExport*/if(printBtn){printBtn.addEventListener('click',()=>{/**print*/window.print();});}/**bindPrint*/if(topBtn){topBtn.addEventListener('click',()=>{/**top*/window.scrollTo({top:0,behavior:'smooth'});});}/**bindTop*/});</script>
 </body>
 </html>
