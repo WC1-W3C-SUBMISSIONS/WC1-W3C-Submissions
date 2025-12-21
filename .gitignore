@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+dist/
+exports/*.pdf
+exports/*.png
+exports/*.webp
+exports/*.svg
+*.log
