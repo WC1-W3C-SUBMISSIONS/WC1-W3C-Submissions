@@ -5,7 +5,7 @@
 **Generated:** 2025-12-21T11:31:06Z (UTC)  
 **Last Modified:** 2025-12-21  
 **Author:** Jason Alexander Chase · Baker City, Oregon · Independent Researcher · Combat Veteran, U.S. Army  
-**Contact:** [jason.alexander.chase@protonmail.com](mailto:jason.alexander.chase@protonmail.com)  
+**Contact:** Jason Chase jsnchase@gmail.com)  
 **Repository:** [https://github.com/jason-alexander-chase/wc6-submission](https://github.com/jason-alexander-chase/wc6-submission)  
 **License:** All Rights Reserved — Submission Evaluation Only  
 
