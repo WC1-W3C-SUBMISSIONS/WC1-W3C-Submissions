@@ -1,1 +1,703 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Polymorphi • Token-Only Website (Embedded Primitives)</title> <style> :root{--pm-box-border:border-box;--pm-appearance-none:none;--pm-text-decoration-none:none;--pm-border-solid:solid;--pm-position-sticky:sticky;--pm-display-flex:flex;--pm-display-grid:grid;--pm-display-inline-block:inline-block;--pm-display-inline-flex:inline-flex;--pm-align-center:center;--pm-justify-space-between:space-between;--pm-justify-start:flex-start;--pm-flex-wrap:wrap;--pm-leading-110:1.10;--pm-leading-120:1.20;--pm-leading-150:1.50;--pm-tracking-wide:0.08em;--pm-size-full:100%;--pm-size-vh-100:100vh;--pm-size-1400:1400px;--pm-size-1000:1000px;--pm-size-900:900px;--pm-size-200:200px;--pm-layer-sticky:10;--pm-bp-lg:980px;--pm-space-auto:auto;--pm-space-000:0px;--pm-space-004:4px;--pm-space-008:8px;--pm-space-012:12px;--pm-space-016:16px;--pm-space-024:24px;--pm-space-032:32px;--pm-border-000:0px;--pm-border-001:1px;--pm-border-002:2px;--pm-radius-004:4px;--pm-radius-008:8px;--pm-radius-012:12px;--pm-radius-255:999px;--pm-font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans","Liberation Sans",sans-serif;--pm-font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--pm-text-012:12px;--pm-text-013:13px;--pm-text-014:14px;--pm-text-016:16px;--pm-text-018:18px;--pm-text-020:20px;--pm-text-028:28px;--pm-text-048:48px;--pm-weight-600:600;--pm-weight-700:700;--pm-shadow-000:0 0 0 rgba(0,0,0,0);--pm-shadow-010:0 10px 24px rgba(0,0,0,0.35);--pm-blk-000:#000000;--pm-wht-255:#ffffff;--pm-gry-008:#0c0c0c;--pm-gry-016:#141414;--pm-gry-020:#181818;--pm-gry-024:#1e1e1e;--pm-gry-032:#2a2a2a;--pm-gry-096:#5e5e5e;--pm-gry-128:#808080;--pm-gry-224:#e0e0e0;--pm-teal-128:#2cc3b6;--pm-teal-160:#1ee3d4;--pm-org-128:#ff8a3d;--pm-blu-128:#4b8cff;--pm-transition-fast:120ms ease;} *,*::before,*::after{box-sizing:var(--pm-box-border);margin:var(--pm-space-000);padding:var(--pm-space-000);} html,body{width:var(--pm-size-full);min-height:var(--pm-size-vh-100);background:var(--site-bg);color:var(--site-fg);font-family:var(--site-font);font-size:var(--site-text);line-height:var(--site-leading);} a{color:var(--site-accent);text-decoration:var(--pm-text-decoration-none);} a:hover{color:var(--site-accent-2);} :focus-visible{outline:var(--pm-border-002) var(--pm-border-solid) var(--site-accent);outline-offset:var(--pm-space-004);border-radius:var(--site-radius-sm);} :root{--site-max:var(--pm-size-1400);--site-bg:var(--pm-gry-008);--site-surface:var(--pm-gry-016);--site-surface-2:var(--pm-gry-024);--site-fg:var(--pm-gry-224);--site-muted:var(--pm-gry-128);--site-dim:var(--pm-gry-096);--site-border:var(--pm-gry-032);--site-accent:var(--pm-teal-160);--site-accent-2:var(--pm-org-128);--site-danger:var(--pm-org-128);--site-radius-sm:var(--pm-radius-004);--site-radius:var(--pm-radius-008);--site-radius-lg:var(--pm-radius-012);--site-pad:var(--pm-space-016);--site-pad-lg:var(--pm-space-032);--site-gap:var(--pm-space-012);--site-gap-lg:var(--pm-space-024);--site-font:var(--pm-font-sans);--site-mono:var(--pm-font-mono);--site-text:var(--pm-text-014);--site-text-sm:var(--pm-text-012);--site-text-lg:var(--pm-text-016);--site-h1:var(--pm-text-028);--site-h2:var(--pm-text-020);--site-h3:var(--pm-text-016);--site-weight:var(--pm-weight-600);--site-weight-strong:var(--pm-weight-700);--site-leading:var(--pm-leading-150);--site-transition:var(--pm-transition-fast);--site-shadow:var(--pm-shadow-000);--site-layer-sticky:var(--pm-layer-sticky);} .pm-wrap{max-width:var(--site-max);margin:var(--pm-space-000) var(--pm-space-auto);padding:var(--site-pad-lg);} .pm-topbar{position:var(--pm-position-sticky);top:var(--pm-space-000);z-index:var(--site-layer-sticky);background:var(--site-bg);border-bottom:var(--pm-border-001) var(--pm-border-solid) var(--site-border);} .pm-topbar .pm-wrap{display:var(--pm-display-flex);align-items:var(--pm-align-center);justify-content:var(--pm-justify-space-between);gap:var(--site-gap);padding-top:var(--site-pad);padding-bottom:var(--site-pad);} .pm-brand{display:var(--pm-display-flex);align-items:var(--pm-align-center);gap:var(--pm-space-012);font-weight:var(--site-weight-strong);letter-spacing:var(--pm-tracking-wide);} .pm-mark{display:var(--pm-display-grid);place-items:var(--pm-align-center);width:var(--pm-space-032);height:var(--pm-space-032);border-radius:var(--site-radius);background:var(--site-accent);color:var(--pm-blk-000);font-family:var(--site-mono);font-weight:var(--site-weight-strong);} .pm-nav{display:var(--pm-display-flex);flex-wrap:var(--pm-flex-wrap);gap:var(--pm-space-008);align-items:var(--pm-align-center);} .pm-nav a{display:var(--pm-display-inline-block);padding:var(--pm-space-008) var(--pm-space-016);border-radius:var(--site-radius-sm);background:var(--site-surface);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);color:var(--site-fg);transition:var(--site-transition);} .pm-nav a:hover{background:var(--site-surface-2);border-color:var(--site-accent);} .pm-actions{display:var(--pm-display-flex);gap:var(--pm-space-008);flex-wrap:var(--pm-flex-wrap);align-items:var(--pm-align-center);} .pm-btn{appearance:var(--pm-appearance-none);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);background:var(--site-surface);color:var(--site-fg);padding:var(--pm-space-008) var(--pm-space-016);border-radius:var(--site-radius-sm);font-family:var(--site-font);font-weight:var(--site-weight);cursor:pointer;transition:var(--site-transition);} .pm-btn:hover{border-color:var(--site-accent);} .pm-btn[data-variant="primary"]{background:var(--site-accent);border-color:var(--site-accent);color:var(--pm-blk-000);} .pm-btn[data-variant="alt"]{background:var(--site-accent-2);border-color:var(--site-accent-2);color:var(--pm-blk-000);} .pm-btn[data-variant="danger"]{background:var(--site-danger);border-color:var(--site-danger);color:var(--pm-wht-255);} .pm-chip{display:var(--pm-display-inline-flex);align-items:var(--pm-align-center);gap:var(--pm-space-008);padding:var(--pm-space-004) var(--pm-space-012);border-radius:var(--pm-radius-255);background:var(--site-surface-2);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);color:var(--site-muted);font-size:var(--site-text-sm);} .pm-grid{display:var(--pm-display-grid);grid-template-columns:repeat(12,minmax(var(--pm-space-000),1fr));gap:var(--site-gap-lg);} .pm-col-7{grid-column:span 7;} .pm-col-5{grid-column:span 5;} .pm-col-4{grid-column:span 4;} .pm-col-8{grid-column:span 8;} .pm-col-6{grid-column:span 6;} .pm-col-12{grid-column:span 12;} @media (max-width:var(--pm-bp-lg)){.pm-col-7,.pm-col-5,.pm-col-4,.pm-col-8,.pm-col-6{grid-column:span 12;}} .pm-panel{background:var(--site-surface);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);border-radius:var(--site-radius-lg);padding:var(--site-pad-lg);box-shadow:var(--site-shadow);display:var(--pm-display-flex);flex-direction:column;gap:var(--site-gap-lg);} .pm-panel[data-variant="flat"]{background:var(--site-surface-2);box-shadow:var(--pm-shadow-000);} h1{font-size:var(--site-h1);line-height:var(--pm-leading-110);font-weight:var(--site-weight-strong);} h2{font-size:var(--site-h2);line-height:var(--pm-leading-120);font-weight:var(--site-weight-strong);} h3{font-size:var(--site-h3);line-height:var(--pm-leading-120);font-weight:var(--site-weight-strong);} p{color:var(--site-muted);max-width:var(--pm-size-900);} .pm-lead{font-size:var(--site-text-lg);color:var(--site-muted);max-width:var(--pm-size-1000);} .pm-hr{border:var(--pm-border-000);border-top:var(--pm-border-001) var(--pm-border-solid) var(--site-border);} .pm-kpis{display:var(--pm-display-grid);grid-template-columns:repeat(auto-fit,minmax(var(--pm-size-200),1fr));gap:var(--site-gap);} .pm-kpi{background:var(--site-surface-2);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);border-radius:var(--site-radius);padding:var(--site-pad);display:var(--pm-display-flex);flex-direction:column;gap:var(--pm-space-004);} .pm-kpi b{font-family:var(--site-mono);color:var(--site-fg);font-size:var(--pm-text-020);} .pm-kpi span{font-size:var(--site-text-sm);color:var(--site-dim);} .pm-row{display:var(--pm-display-flex);flex-wrap:var(--pm-flex-wrap);gap:var(--site-gap);align-items:var(--pm-align-center);} .pm-field{display:var(--pm-display-flex);flex-direction:column;gap:var(--pm-space-008);} .pm-label{font-size:var(--site-text-sm);color:var(--site-dim);} .pm-input{width:var(--pm-size-full);padding:var(--pm-space-012) var(--pm-space-016);border-radius:var(--site-radius-sm);border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);background:var(--site-surface-2);color:var(--site-fg);font-family:var(--site-mono);transition:var(--site-transition);} .pm-input:focus{border-color:var(--site-accent);} .pm-help{font-size:var(--site-text-sm);color:var(--site-dim);} .pm-table{width:var(--pm-size-full);border-collapse:collapse;border:var(--pm-border-001) var(--pm-border-solid) var(--site-border);border-radius:var(--site-radius);overflow:hidden;} .pm-table th{background:var(--site-surface-2);color:var(--site-dim);text-transform:uppercase;letter-spacing:var(--pm-tracking-wide);font-size:var(--site-text-sm);padding:var(--pm-space-012) var(--pm-space-016);border-bottom:var(--pm-border-001) var(--pm-border-solid) var(--site-border);} .pm-table td{padding:var(--pm-space-012) var(--pm-space-016);border-bottom:var(--pm-border-001) var(--pm-border-solid) var(--site-border);font-family:var(--site-mono);font-size:var(--pm-text-013);} .pm-table tr:last-child td{border-bottom:var(--pm-border-000);} .pm-footer{border-top:var(--pm-border-001) var(--pm-border-solid) var(--site-border);background:var(--site-bg);} .pm-footer .pm-wrap{display:var(--pm-display-flex);flex-wrap:var(--pm-flex-wrap);justify-content:var(--pm-justify-space-between);gap:var(--site-gap);padding-top:var(--site-pad-lg);padding-bottom:var(--site-pad-lg);} .pm-footnote{color:var(--site-dim);font-size:var(--site-text-sm);} </style> </head> <body> <header class="pm-topbar"> <div class="pm-wrap"> <div class="pm-brand"><div class="pm-mark">PM</div><div>Polymorphi • Token-Only</div><span class="pm-chip">embedded primitives</span><span class="pm-chip">var(--token) only</span></div> <nav class="pm-nav" aria-label="Primary"> <a href="#home">Home</a> <a href="#bindings">Bindings</a> <a href="#sandbox">Sandbox</a> <a href="#inspector">Inspector</a> </nav> <div class="pm-actions"> <button class="pm-btn" type="button" id="btnTheme">Theme</button> <button class="pm-btn" type="button" id="btnDensity">Density</button> <button class="pm-btn" type="button" data-variant="primary" id="btnAccentA">Accent A</button> <button class="pm-btn" type="button" data-variant="alt" id="btnAccentB">Accent B</button> </div> </div> </header> <main class="pm-wrap"> <section id="home" class="pm-grid"> <div class="pm-col-7"> <div class="pm-panel"> <div class="pm-row"><span class="pm-chip"><span style="font-family:var(--site-mono);">Rule</span><span>no hard-coded values in components</span></span><span class="pm-chip"><span style="font-family:var(--site-mono);">Only</span><span>semantic tokens consume primitives</span></span></div> <h1>Swap the skin. Keep the structure.</h1> <p class="pm-lead">Structure is stable. Styling is a polymorphic binding layer: primitives → semantic tokens → components.</p> <div class="pm-row"> <button class="pm-btn" type="button" data-variant="primary" id="btnToBindings">View bindings</button> <button class="pm-btn" type="button" id="btnToSandbox">Open sandbox</button> <button class="pm-btn" type="button" id="btnToInspector">Token inspector</button> </div> <hr class="pm-hr"> <div class="pm-kpis"> <div class="pm-kpi"><b id="kTheme">dark</b><span>theme</span></div> <div class="pm-kpi"><b id="kDensity">comfortable</b><span>density</span></div> <div class="pm-kpi"><b id="kAccent">--pm-teal-160</b><span>accent token</span></div> <div class="pm-kpi"><b id="kSurface">--pm-gry-016</b><span>surface token</span></div> </div> </div> </div> <div class="pm-col-5"> <div class="pm-panel" data-variant="flat"> <h2>Quick map</h2> <p>Change the mapping; the UI morphs without editing component rules.</p> <hr class="pm-hr"> <table class="pm-table" aria-label="Quick map"> <thead><tr><th>Semantic</th><th>Bound To</th></tr></thead> <tbody> <tr><td>--site-bg</td><td id="mapBg">--pm-gry-008</td></tr> <tr><td>--site-fg</td><td id="mapFg">--pm-gry-224</td></tr> <tr><td>--site-accent</td><td id="mapAccent">--pm-teal-160</td></tr> <tr><td>--site-radius</td><td id="mapRadius">--pm-radius-008</td></tr> </tbody> </table> </div> </div> </section> <section id="bindings" class="pm-grid"> <div class="pm-col-12"> <div class="pm-panel"> <h2>Token bindings (semantic → primitive)</h2> <p>These are the only assignments. Everything else is consumption.</p> <table class="pm-table" aria-label="Bindings table"> <thead><tr><th>Semantic token</th><th>Bound to primitive token</th><th>Intent</th></tr></thead> <tbody id="bindingsBody"></tbody> </table> </div> </div> </section> <section id="sandbox" class="pm-grid"> <div class="pm-col-8"> <div class="pm-panel"> <h2>Component sandbox</h2> <p>Toggle theme/density/accent and watch components morph with zero CSS edits.</p> <div class="pm-grid"> <div class="pm-col-6"><div class="pm-panel" data-variant="flat"><h3>Card</h3><p>A surface consuming <span style="font-family:var(--site-mono);">--site-surface</span> and border tokens.</p><div class="pm-row"><button class="pm-btn" type="button" data-variant="primary">Primary</button><button class="pm-btn" type="button">Default</button><button class="pm-btn" type="button" data-variant="danger">Danger</button></div></div></div> <div class="pm-col-6"><div class="pm-panel" data-variant="flat"><h3>Form</h3><div class="pm-field"><div class="pm-label">Token name</div><input class="pm-input" id="sandboxToken" value="--pm-teal-160"><div class="pm-help">Try: --pm-gry-008, --pm-text-028, --pm-radius-012</div></div><div class="pm-row"><button class="pm-btn" type="button" id="btnSandboxRead">Read</button><span class="pm-chip" id="sandboxValue">—</span></div></div></div> </div> </div> </div> <div class="pm-col-4"> <div class="pm-panel" data-variant="flat"> <h2>Polymorph controls</h2> <div class="pm-field"><div class="pm-label">Accent token</div><select class="pm-input" id="selAccent"><option value="--pm-teal-160">--pm-teal-160</option><option value="--pm-org-128">--pm-org-128</option><option value="--pm-blu-128">--pm-blu-128</option><option value="--pm-teal-128">--pm-teal-128</option></select><div class="pm-help">Rebinds <span style="font-family:var(--site-mono);">--site-accent</span>.</div></div> <div class="pm-field"><div class="pm-label">Surface token</div><select class="pm-input" id="selSurface"><option value="--pm-gry-016">--pm-gry-016</option><option value="--pm-gry-024">--pm-gry-024</option><option value="--pm-gry-020">--pm-gry-020</option></select><div class="pm-help">Rebinds <span style="font-family:var(--site-mono);">--site-surface</span>.</div></div> <div class="pm-row"><button class="pm-btn" type="button" data-variant="primary" id="btnApplyBindings">Apply</button><button class="pm-btn" type="button" id="btnResetBindings">Reset</button></div> </div> </div> </section> <section id="inspector" class="pm-grid"> <div class="pm-col-12"> <div class="pm-panel"> <h2>Token inspector</h2> <p>Reads computed token values via CSSOM. Enter any token name and press Read.</p> <div class="pm-grid"> <div class="pm-col-6"><div class="pm-field"><div class="pm-label">Token</div><input class="pm-input" id="inpToken" value="--pm-gry-008"><div class="pm-help">Tip: include the leading <span style="font-family:var(--site-mono);">--</span>.</div></div></div> <div class="pm-col-6"><div class="pm-field"><div class="pm-label">Computed value</div><input class="pm-input" id="outToken" value="" readonly><div class="pm-help">This is what the browser resolves that token to.</div></div></div> <div class="pm-col-12"><div class="pm-row"><button class="pm-btn" type="button" data-variant="primary" id="btnReadToken">Read</button><button class="pm-btn" type="button" id="btnCopyValue">Copy</button><span class="pm-chip" id="tokStatus">ready</span></div></div> </div> </div> </div> </section> </main> <footer class="pm-footer"> <div class="pm-wrap"> <div class="pm-footnote">Token-only site • embedded primitives</div> <div class="pm-footnote"><span style="font-family:var(--site-mono);">No external CSS required</span></div> </div> </footer> <script> document.addEventListener('DOMContentLoaded',()=>{/**pm*/const pm=document.documentElement;/**qs*/const qs=(s)=>document.querySelector(s);/**css*/const css=(t)=>getComputedStyle(pm).getPropertyValue(t).trim();/**set*/const set=(k,v)=>pm.style.setProperty(k,v);/**bind*/const bind=(semantic,primitive)=>set(semantic,`var(${primitive})`);/**scroll*/const scrollToId=(id)=>Promise.resolve().then(()=>{const el=qs(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});/**status*/const status=(m)=>{const el=qs('#tokStatus');if(el)el.textContent=m;};/**state*/const state={theme:'dark',density:'comfortable',accent:'--pm-teal-160',surface:'--pm-gry-016'};/**defs*/const defs=()=>[{k:'--site-bg',i:'page background',p:()=>state.theme==='dark'?'--pm-gry-008':'--pm-wht-255'},{k:'--site-surface',i:'panel surface',p:()=>state.surface},{k:'--site-surface-2',i:'secondary surface',p:()=>state.theme==='dark'?'--pm-gry-024':'--pm-wht-255'},{k:'--site-fg',i:'primary text',p:()=>state.theme==='dark'?'--pm-gry-224':'--pm-blk-000'},{k:'--site-muted',i:'secondary text',p:()=>state.theme==='dark'?'--pm-gry-128':'--pm-gry-096'},{k:'--site-dim',i:'tertiary text',p:()=>state.theme==='dark'?'--pm-gry-096':'--pm-gry-128'},{k:'--site-border',i:'borders',p:()=> '--pm-gry-032'},{k:'--site-accent',i:'brand accent',p:()=>state.accent},{k:'--site-accent-2',i:'alt accent',p:()=> '--pm-org-128'},{k:'--site-danger',i:'danger',p:()=> '--pm-org-128'},{k:'--site-radius',i:'default radius',p:()=> '--pm-radius-008'},{k:'--site-pad',i:'base padding',p:()=>state.density==='compact'?'--pm-space-012':'--pm-space-016'},{k:'--site-pad-lg',i:'panel padding',p:()=>state.density==='compact'?'--pm-space-024':'--pm-space-032'},{k:'--site-gap',i:'base gap',p:()=>state.density==='compact'?'--pm-space-008':'--pm-space-012'},{k:'--site-gap-lg',i:'section gap',p:()=>state.density==='compact'?'--pm-space-016':'--pm-space-024'},{k:'--site-text',i:'base text size',p:()=>state.density==='compact'?'--pm-text-012':'--pm-text-014'},{k:'--site-text-sm',i:'small text size',p:()=> '--pm-text-012'},{k:'--site-text-lg',i:'lead text size',p:()=>state.density==='compact'?'--pm-text-014':'--pm-text-016'}];/**applyTheme*/const applyTheme=()=>Promise.resolve().then(()=>{if(state.theme==='dark'){bind('--site-bg','--pm-gry-008');bind('--site-surface',state.surface);bind('--site-surface-2','--pm-gry-024');bind('--site-fg','--pm-gry-224');bind('--site-muted','--pm-gry-128');bind('--site-dim','--pm-gry-096');bind('--site-border','--pm-gry-032');}else{bind('--site-bg','--pm-wht-255');bind('--site-surface',state.surface);bind('--site-surface-2','--pm-wht-255');bind('--site-fg','--pm-blk-000');bind('--site-muted','--pm-gry-096');bind('--site-dim','--pm-gry-128');bind('--site-border','--pm-gry-032');}bind('--site-accent',state.accent);bind('--site-accent-2','--pm-org-128');bind('--site-danger','--pm-org-128');});/**applyDensity*/const applyDensity=()=>Promise.resolve().then(()=>{if(state.density==='compact'){bind('--site-pad','--pm-space-012');bind('--site-pad-lg','--pm-space-024');bind('--site-gap','--pm-space-008');bind('--site-gap-lg','--pm-space-016');bind('--site-text','--pm-text-012');bind('--site-text-sm','--pm-text-012');bind('--site-text-lg','--pm-text-014');}else{bind('--site-pad','--pm-space-016');bind('--site-pad-lg','--pm-space-032');bind('--site-gap','--pm-space-012');bind('--site-gap-lg','--pm-space-024');bind('--site-text','--pm-text-014');bind('--site-text-sm','--pm-text-012');bind('--site-text-lg','--pm-text-016');}});/**renderBindings*/const renderBindings=()=>Promise.resolve().then(()=>{const body=qs('#bindingsBody');if(!body)return;body.innerHTML='';defs().forEach(d=>{const tr=document.createElement('tr');const td1=document.createElement('td');const td2=document.createElement('td');const td3=document.createElement('td');td1.textContent=d.k;td2.textContent=d.p();td3.textContent=d.i;tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);body.appendChild(tr);});});/**syncKpis*/const syncKpis=()=>Promise.resolve().then(()=>{const setText=(id,v)=>{const el=qs(id);if(el)el.textContent=v;};setText('#kTheme',state.theme);setText('#kDensity',state.density);setText('#kAccent',state.accent);setText('#kSurface',state.surface);setText('#mapBg',state.theme==='dark'?'--pm-gry-008':'--pm-wht-255');setText('#mapFg',state.theme==='dark'?'--pm-gry-224':'--pm-blk-000');setText('#mapAccent',state.accent);setText('#mapRadius','--pm-radius-008');});/**applyAll*/const applyAll=()=>Promise.resolve().then(applyTheme).then(applyDensity).then(renderBindings).then(syncKpis);/**toggleTheme*/const toggleTheme=()=>Promise.resolve().then(()=>{state.theme=state.theme==='dark'?'light':'dark';}).then(applyAll);/**toggleDensity*/const toggleDensity=()=>Promise.resolve().then(()=>{state.density=state.density==='comfortable'?'compact':'comfortable';}).then(applyAll);/**setAccent*/const setAccent=(tok)=>Promise.resolve().then(()=>{state.accent=tok;}).then(applyAll);/**readToken*/const readToken=(tok)=>Promise.resolve().then(()=>css(tok)||'');/**wire*/const wire=()=>Promise.resolve().then(()=>{const on=(id,fn)=>{const el=qs(id);if(el)el.addEventListener('click',fn);};on('#btnTheme',()=>toggleTheme());on('#btnDensity',()=>toggleDensity());on('#btnAccentA',()=>setAccent('--pm-teal-160'));on('#btnAccentB',()=>setAccent('--pm-org-128'));on('#btnToBindings',()=>scrollToId('#bindings'));on('#btnToSandbox',()=>scrollToId('#sandbox'));on('#btnToInspector',()=>scrollToId('#inspector'));on('#btnSandboxRead',()=>readToken((qs('#sandboxToken')||{}).value||'').then(v=>{const el=qs('#sandboxValue');if(el)el.textContent=v||'—';}));on('#btnApplyBindings',()=>{const a=qs('#selAccent');const s=qs('#selSurface');return Promise.resolve().then(()=>{if(a)state.accent=a.value;if(s)state.surface=s.value;}).then(applyAll);});on('#btnResetBindings',()=>Promise.resolve().then(()=>{state.accent='--pm-teal-160';state.surface='--pm-gry-016';state.theme='dark';state.density='comfortable';const a=qs('#selAccent');const s=qs('#selSurface');if(a)a.value=state.accent;if(s)s.value=state.surface;}).then(applyAll));on('#btnReadToken',()=>{const inp=qs('#inpToken');const out=qs('#outToken');const t=(inp&&inp.value)||'';status('reading');return readToken(t).then(v=>{if(out)out.value=v;status(v?'ok':'empty');});});on('#btnCopyValue',()=>{const out=qs('#outToken');const val=(out&&out.value)||'';if(!val){status('empty');return;}if(!(navigator.clipboard&&navigator.clipboard.writeText)){status('no-clipboard');return;}navigator.clipboard.writeText(val).then(()=>status('copied'),()=>status('no-clipboard'));});const a=qs('#selAccent');const s=qs('#selSurface');if(a)a.value=state.accent;if(s)s.value=state.surface;const readBtn=qs('#btnSandboxRead');if(readBtn)readBtn.click();});/**boot*/applyAll().then(wire);}); </script> </body> </html> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymorphi.css Token Registry</title>
+  <style>
+    /* IMPORT CORE TOKENS */
+    :root {
+      /* We'll inline the key tokens we need for display */
+      --pm-bg: #0a0a0a;
+      --pm-fg: #f0f0f0;
+      --pm-accent: hsl(210, 100%, 50%);
+      --pm-border: #333;
+      --pm-code-bg: #1a1a1a;
+      --pm-hover: #222;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--pm-bg);
+      color: var(--pm-fg);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--pm-code-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--pm-border);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pm-accent);
+    }
+
+    .stat-label {
+      color: #888;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .category {
+      margin-bottom: 3rem;
+      border: 1px solid var(--pm-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      background: var(--pm-code-bg);
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-header:hover {
+      background: var(--pm-hover);
+    }
+
+    .category-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .category-count {
+      background: var(--pm-accent);
+      color: #fff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .category-content {
+      padding: 1.5rem;
+      display: none;
+    }
+
+    .category.open .category-content {
+      display: block;
+    }
+
+    .dimension {
+      margin-bottom: 1.5rem;
+    }
+
+    .dimension-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #aaa;
+    }
+
+    .token-range {
+      font-family: ui-monospace, monospace;
+      font-size: 0.875rem;
+      background: var(--pm-code-bg);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--pm-border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .token-start, .token-end {
+      color: #888;
+    }
+
+    .token-pattern {
+      color: var(--pm-accent);
+      font-weight: 600;
+    }
+
+    .color-preview {
+      display: flex;
+      gap: 2px;
+      height: 24px;
+      margin-top: 0.5rem;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .color-swatch {
+      flex: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    th {
+      color: #888;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    code {
+      font-family: ui-monospace, monospace;
+      background: var(--pm-code-bg);
+      padding: 0.125rem 0.375rem;
+      border-radius: 3px;
+      font-size: 0.8125rem;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--pm-border);
+      color: #888;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--pm-hover);
+      color: #fff;
+    }
+
+    .naming {
+      background: var(--pm-code-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+      border: 1px solid var(--pm-border);
+    }
+
+    .naming-pattern {
+      font-family: ui-monospace, monospace;
+      font-size: 1.5rem;
+      color: var(--pm-accent);
+      margin-bottom: 1rem;
+    }
+
+    .naming-parts {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .naming-part {
+      background: #222;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+
+    .naming-part strong {
+      color: var(--pm-accent);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      h1 { font-size: 1.75rem; }
+      .stats { gap: 1rem; }
+      .stat { padding: 1rem; flex: 1 1 45%; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Polymorphi.css Token Registry</h1>
+<p class="subtitle">70,527 CSS Custom Properties • 256-Step Scales • Pure CSS</p>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-value">70,527</div>
+    <div class="stat-label">Total Tokens</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">40</div>
+    <div class="stat-label">Files</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">19</div>
+    <div class="stat-label">Categories</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">414KB</div>
+    <div class="stat-label">Compressed</div>
+  </div>
+</div>
+
+<div class="naming">
+  <div class="naming-pattern">--pm-{category}-{property}-{000-255}</div>
+  <div class="naming-parts">
+    <div class="naming-part"><strong>--pm-</strong> prefix</div>
+    <div class="naming-part"><strong>{category}</strong> 3-letter code</div>
+    <div class="naming-part"><strong>{property}</strong> dimension</div>
+    <div class="naming-part"><strong>{000-255}</strong> 256-step index</div>
+  </div>
+</div>
+
+<!-- COLORS -->
+<div class="category open">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🎨 Colors</span>
+    <span class="category-count">33,280 tokens</span>
+  </div>
+  <div class="category-content">
+    <p style="margin-bottom:1rem;color:#888;">13 colors × 10 dimensions × 256 steps</p>
+    
+    <table>
+      <tr><th>Color</th><th>Prefix</th><th>Hue</th><th>Pattern</th></tr>
+      <tr><td>Blue</td><td><code>blu</code></td><td>210°</td><td><code>--pm-blu-{dim}-{000-255}</code></td></tr>
+      <tr><td>Green</td><td><code>grn</code></td><td>120°</td><td><code>--pm-grn-{dim}-{000-255}</code></td></tr>
+      <tr><td>Red</td><td><code>red</code></td><td>0°</td><td><code>--pm-red-{dim}-{000-255}</code></td></tr>
+      <tr><td>Orange</td><td><code>org</code></td><td>30°</td><td><code>--pm-org-{dim}-{000-255}</code></td></tr>
+      <tr><td>Yellow</td><td><code>ylw</code></td><td>60°</td><td><code>--pm-ylw-{dim}-{000-255}</code></td></tr>
+      <tr><td>Pink</td><td><code>pnk</code></td><td>330°</td><td><code>--pm-pnk-{dim}-{000-255}</code></td></tr>
+      <tr><td>Violet</td><td><code>vlt</code></td><td>270°</td><td><code>--pm-vlt-{dim}-{000-255}</code></td></tr>
+      <tr><td>Purple</td><td><code>pur</code></td><td>280°</td><td><code>--pm-pur-{dim}-{000-255}</code></td></tr>
+      <tr><td>Magenta</td><td><code>mag</code></td><td>300°</td><td><code>--pm-mag-{dim}-{000-255}</code></td></tr>
+      <tr><td>Brown</td><td><code>brn</code></td><td>30°/60%</td><td><code>--pm-brn-{dim}-{000-255}</code></td></tr>
+      <tr><td>Gray</td><td><code>gry</code></td><td>0°/0%</td><td><code>--pm-gry-{dim}-{000-255}</code></td></tr>
+      <tr><td>Black</td><td><code>blk</code></td><td>0°/0%</td><td><code>--pm-blk-{dim}-{000-255}</code></td></tr>
+      <tr><td>White</td><td><code>wht</code></td><td>0°/0%</td><td><code>--pm-wht-{dim}-{000-255}</code></td></tr>
+    </table>
+
+    <h4 style="margin:1.5rem 0 1rem;color:#fff;">Dimensions</h4>
+    <table>
+      <tr><th>Dimension</th><th>Code</th><th>Range</th><th>Example</th></tr>
+      <tr><td>Base (Lightness)</td><td><code>base</code></td><td>0-100%</td><td><code>--pm-blu-base-128</code></td></tr>
+      <tr><td>Saturation</td><td><code>sat</code></td><td>0-100%</td><td><code>--pm-blu-sat-255</code></td></tr>
+      <tr><td>Warm Shift</td><td><code>warm</code></td><td>+15° hue</td><td><code>--pm-blu-warm-128</code></td></tr>
+      <tr><td>Cool Shift</td><td><code>cool</code></td><td>-15° hue</td><td><code>--pm-blu-cool-128</code></td></tr>
+      <tr><td>Muted</td><td><code>mute</code></td><td>30% sat</td><td><code>--pm-blu-mute-128</code></td></tr>
+      <tr><td>Vivid</td><td><code>vivid</code></td><td>100% sat</td><td><code>--pm-blu-vivid-128</code></td></tr>
+      <tr><td>Tint</td><td><code>tint</code></td><td>→ white</td><td><code>--pm-blu-tint-200</code></td></tr>
+      <tr><td>Shade</td><td><code>shade</code></td><td>→ black</td><td><code>--pm-blu-shade-050</code></td></tr>
+      <tr><td>Tone</td><td><code>tone</code></td><td>→ gray</td><td><code>--pm-blu-tone-128</code></td></tr>
+      <tr><td>Alpha</td><td><code>alpha</code></td><td>0-1 opacity</td><td><code>--pm-blu-alpha-128</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🔤 Typography</span>
+    <span class="category-count">2,591 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Weight</td><td><code>weight</code></td><td>100-900</td><td><code>--pm-type-weight-{000-255}</code></td></tr>
+      <tr><td>Size</td><td><code>size</code></td><td>0.5-16rem</td><td><code>--pm-type-size-{000-255}</code></td></tr>
+      <tr><td>Tracking</td><td><code>tracking</code></td><td>-0.1-0.5em</td><td><code>--pm-type-tracking-{000-255}</code></td></tr>
+      <tr><td>Leading</td><td><code>leading</code></td><td>0.8-3</td><td><code>--pm-type-leading-{000-255}</code></td></tr>
+      <tr><td>Width</td><td><code>width</code></td><td>50-200%</td><td><code>--pm-type-width-{000-255}</code></td></tr>
+      <tr><td>Slant</td><td><code>slant</code></td><td>0-20deg</td><td><code>--pm-type-slant-{000-255}</code></td></tr>
+      <tr><td>Optical</td><td><code>optical</code></td><td>8-144pt</td><td><code>--pm-type-optical-{000-255}</code></td></tr>
+      <tr><td>X-Height</td><td><code>xheight</code></td><td>0.4-0.6</td><td><code>--pm-type-xheight-{000-255}</code></td></tr>
+      <tr><td>Cap-Height</td><td><code>capheight</code></td><td>0.65-0.85</td><td><code>--pm-type-capheight-{000-255}</code></td></tr>
+      <tr><td>Word Space</td><td><code>wordspace</code></td><td>-0.25-1em</td><td><code>--pm-type-wordspace-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SPACING -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">📏 Spacing</span>
+    <span class="category-count">1,792 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Margin</td><td><code>margin</code></td><td>0-64rem</td><td><code>--pm-space-margin-{000-255}</code></td></tr>
+      <tr><td>Padding</td><td><code>padding</code></td><td>0-64rem</td><td><code>--pm-space-padding-{000-255}</code></td></tr>
+      <tr><td>Gap</td><td><code>gap</code></td><td>0-64rem</td><td><code>--pm-space-gap-{000-255}</code></td></tr>
+      <tr><td>Gutter</td><td><code>gutter</code></td><td>0-64rem</td><td><code>--pm-space-gutter-{000-255}</code></td></tr>
+      <tr><td>Inset</td><td><code>inset</code></td><td>0-64rem</td><td><code>--pm-space-inset-{000-255}</code></td></tr>
+      <tr><td>Scroll Margin</td><td><code>scroll-m</code></td><td>0-64rem</td><td><code>--pm-space-scroll-m-{000-255}</code></td></tr>
+      <tr><td>Scroll Padding</td><td><code>scroll-p</code></td><td>0-64rem</td><td><code>--pm-space-scroll-p-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SIZING -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">📐 Sizing</span>
+    <span class="category-count">3,328 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Width</td><td><code>w</code></td><td>0-128rem</td><td><code>--pm-size-w-{000-255}</code></td></tr>
+      <tr><td>Height</td><td><code>h</code></td><td>0-128rem</td><td><code>--pm-size-h-{000-255}</code></td></tr>
+      <tr><td>Min Width</td><td><code>min-w</code></td><td>0-128rem</td><td><code>--pm-size-min-w-{000-255}</code></td></tr>
+      <tr><td>Max Width</td><td><code>max-w</code></td><td>0-128rem</td><td><code>--pm-size-max-w-{000-255}</code></td></tr>
+      <tr><td>Min Height</td><td><code>min-h</code></td><td>0-128rem</td><td><code>--pm-size-min-h-{000-255}</code></td></tr>
+      <tr><td>Max Height</td><td><code>max-h</code></td><td>0-128rem</td><td><code>--pm-size-max-h-{000-255}</code></td></tr>
+      <tr><td>Flex Basis</td><td><code>basis</code></td><td>0-128rem</td><td><code>--pm-size-basis-{000-255}</code></td></tr>
+      <tr><td>Flex Grow</td><td><code>grow</code></td><td>0-25.5</td><td><code>--pm-size-grow-{000-255}</code></td></tr>
+      <tr><td>Flex Shrink</td><td><code>shrink</code></td><td>0-25.5</td><td><code>--pm-size-shrink-{000-255}</code></td></tr>
+      <tr><td>Order</td><td><code>order</code></td><td>-128 to 127</td><td><code>--pm-size-order-{000-255}</code></td></tr>
+      <tr><td>Aspect Ratio</td><td><code>ratio</code></td><td>0.1-4</td><td><code>--pm-size-ratio-{000-255}</code></td></tr>
+      <tr><td>Container</td><td><code>container</code></td><td>0-4096px</td><td><code>--pm-size-container-{000-255}</code></td></tr>
+      <tr><td>Measure</td><td><code>measure</code></td><td>0-255ch</td><td><code>--pm-size-measure-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- BORDERS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🔲 Borders</span>
+    <span class="category-count">1,556 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Width</td><td><code>w</code></td><td>0-64px</td><td><code>--pm-border-w-{000-255}</code></td></tr>
+      <tr><td>Radius</td><td><code>radius</code></td><td>0-32rem</td><td><code>--pm-border-radius-{000-255}</code></td></tr>
+      <tr><td>Outline Width</td><td><code>outline-w</code></td><td>0-64px</td><td><code>--pm-border-outline-w-{000-255}</code></td></tr>
+      <tr><td>Outline Offset</td><td><code>outline-offset</code></td><td>0-64px</td><td><code>--pm-border-outline-offset-{000-255}</code></td></tr>
+      <tr><td>Ring</td><td><code>ring</code></td><td>0-64px</td><td><code>--pm-border-ring-{000-255}</code></td></tr>
+      <tr><td>Ring Offset</td><td><code>ring-offset</code></td><td>0-64px</td><td><code>--pm-border-ring-offset-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- EFFECTS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">✨ Effects</span>
+    <span class="category-count">3,600 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Shadow X</td><td><code>shadow-x</code></td><td>-32 to 96px</td><td><code>--pm-fx-shadow-x-{000-255}</code></td></tr>
+      <tr><td>Shadow Y</td><td><code>shadow-y</code></td><td>0-128px</td><td><code>--pm-fx-shadow-y-{000-255}</code></td></tr>
+      <tr><td>Shadow Blur</td><td><code>shadow-blur</code></td><td>0-256px</td><td><code>--pm-fx-shadow-blur-{000-255}</code></td></tr>
+      <tr><td>Shadow Spread</td><td><code>shadow-spread</code></td><td>-16 to 48px</td><td><code>--pm-fx-shadow-spread-{000-255}</code></td></tr>
+      <tr><td>Blur</td><td><code>blur</code></td><td>0-256px</td><td><code>--pm-fx-blur-{000-255}</code></td></tr>
+      <tr><td>Backdrop</td><td><code>backdrop</code></td><td>0-256px</td><td><code>--pm-fx-backdrop-{000-255}</code></td></tr>
+      <tr><td>Brightness</td><td><code>brightness</code></td><td>0-2.55</td><td><code>--pm-fx-brightness-{000-255}</code></td></tr>
+      <tr><td>Contrast</td><td><code>contrast</code></td><td>0-2.55</td><td><code>--pm-fx-contrast-{000-255}</code></td></tr>
+      <tr><td>Saturate</td><td><code>saturate</code></td><td>0-5.1</td><td><code>--pm-fx-saturate-{000-255}</code></td></tr>
+      <tr><td>Grayscale</td><td><code>grayscale</code></td><td>0-100%</td><td><code>--pm-fx-grayscale-{000-255}</code></td></tr>
+      <tr><td>Sepia</td><td><code>sepia</code></td><td>0-100%</td><td><code>--pm-fx-sepia-{000-255}</code></td></tr>
+      <tr><td>Invert</td><td><code>invert</code></td><td>0-100%</td><td><code>--pm-fx-invert-{000-255}</code></td></tr>
+      <tr><td>Hue Rotate</td><td><code>hue</code></td><td>0-360deg</td><td><code>--pm-fx-hue-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- MOTION -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">⏱️ Motion</span>
+    <span class="category-count">1,075 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Duration</td><td><code>dur</code></td><td>0-5100ms</td><td><code>--pm-motion-dur-{000-255}</code></td></tr>
+      <tr><td>Delay</td><td><code>delay</code></td><td>0-5100ms</td><td><code>--pm-motion-delay-{000-255}</code></td></tr>
+      <tr><td>Iteration</td><td><code>iter</code></td><td>0-25.5</td><td><code>--pm-motion-iter-{000-255}</code></td></tr>
+      <tr><td>Easing</td><td><code>ease</code></td><td>256 curves</td><td><code>--pm-motion-ease-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ANIMATION -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🎬 Animation</span>
+    <span class="category-count">2,621 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Progress</td><td><code>progress</code></td><td>0-100%</td><td><code>--pm-anim-progress-{000-255}</code></td></tr>
+      <tr><td>Amplitude</td><td><code>amplitude</code></td><td>0-2</td><td><code>--pm-anim-amplitude-{000-255}</code></td></tr>
+      <tr><td>Frequency</td><td><code>frequency</code></td><td>0-10</td><td><code>--pm-anim-frequency-{000-255}</code></td></tr>
+      <tr><td>Phase</td><td><code>phase</code></td><td>0-360deg</td><td><code>--pm-anim-phase-{000-255}</code></td></tr>
+      <tr><td>Damping</td><td><code>damping</code></td><td>0-1</td><td><code>--pm-anim-damping-{000-255}</code></td></tr>
+      <tr><td>Stiffness</td><td><code>stiffness</code></td><td>0-500</td><td><code>--pm-anim-stiffness-{000-255}</code></td></tr>
+      <tr><td>Mass</td><td><code>mass</code></td><td>0.1-10</td><td><code>--pm-anim-mass-{000-255}</code></td></tr>
+      <tr><td>Velocity</td><td><code>velocity</code></td><td>0-1000</td><td><code>--pm-anim-velocity-{000-255}</code></td></tr>
+      <tr><td>Bounce</td><td><code>bounce</code></td><td>0-10</td><td><code>--pm-anim-bounce-{000-255}</code></td></tr>
+      <tr><td>Overshoot</td><td><code>overshoot</code></td><td>0-2</td><td><code>--pm-anim-overshoot-{000-255}</code></td></tr>
+    </table>
+    <p style="margin-top:1rem;color:#888;">+ 60 animation presets (fade, slide, bounce, shake, etc.)</p>
+  </div>
+</div>
+
+<!-- TRANSFORMS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🔄 Transforms</span>
+    <span class="category-count">3,337 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Scale</td><td><code>scale</code></td><td>0-5.1</td><td><code>--pm-tf-scale-{000-255}</code></td></tr>
+      <tr><td>Scale X</td><td><code>scale-x</code></td><td>0-5.1</td><td><code>--pm-tf-scale-x-{000-255}</code></td></tr>
+      <tr><td>Scale Y</td><td><code>scale-y</code></td><td>0-5.1</td><td><code>--pm-tf-scale-y-{000-255}</code></td></tr>
+      <tr><td>Rotate</td><td><code>rotate</code></td><td>0-360deg</td><td><code>--pm-tf-rotate-{000-255}</code></td></tr>
+      <tr><td>Rotate X</td><td><code>rotate-x</code></td><td>0-360deg</td><td><code>--pm-tf-rotate-x-{000-255}</code></td></tr>
+      <tr><td>Rotate Y</td><td><code>rotate-y</code></td><td>0-360deg</td><td><code>--pm-tf-rotate-y-{000-255}</code></td></tr>
+      <tr><td>Rotate Z</td><td><code>rotate-z</code></td><td>0-360deg</td><td><code>--pm-tf-rotate-z-{000-255}</code></td></tr>
+      <tr><td>Translate X</td><td><code>tx</code></td><td>-256 to 256px</td><td><code>--pm-tf-tx-{000-255}</code></td></tr>
+      <tr><td>Translate Y</td><td><code>ty</code></td><td>-256 to 256px</td><td><code>--pm-tf-ty-{000-255}</code></td></tr>
+      <tr><td>Translate Z</td><td><code>tz</code></td><td>-256 to 256px</td><td><code>--pm-tf-tz-{000-255}</code></td></tr>
+      <tr><td>Skew X</td><td><code>skew-x</code></td><td>-45 to 45deg</td><td><code>--pm-tf-skew-x-{000-255}</code></td></tr>
+      <tr><td>Skew Y</td><td><code>skew-y</code></td><td>-45 to 45deg</td><td><code>--pm-tf-skew-y-{000-255}</code></td></tr>
+      <tr><td>Perspective</td><td><code>perspective</code></td><td>0-2550px</td><td><code>--pm-tf-perspective-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- LAYERS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">📚 Layers</span>
+    <span class="category-count">1,026 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Z-Index</td><td><code>z</code></td><td>-128 to 127</td><td><code>--pm-layer-z-{000-255}</code></td></tr>
+      <tr><td>Elevation Y</td><td><code>elev-y</code></td><td>0-255px</td><td><code>--pm-layer-elev-y-{000-255}</code></td></tr>
+      <tr><td>Elevation Blur</td><td><code>elev-blur</code></td><td>0-510px</td><td><code>--pm-layer-elev-blur-{000-255}</code></td></tr>
+      <tr><td>Elevation Spread</td><td><code>elev-spread</code></td><td>-32 to 32px</td><td><code>--pm-layer-elev-spread-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- OPACITY -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">👁️ Opacity</span>
+    <span class="category-count">259 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Opacity</td><td><code>-</code></td><td>0-1</td><td><code>--pm-opacity-{000-255}</code></td></tr>
+    </table>
+    <p style="margin-top:1rem;color:#888;">+ visibility keywords (visible, hidden, collapse)</p>
+  </div>
+</div>
+
+<!-- GRADIENTS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🌈 Gradients</span>
+    <span class="category-count">791 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Angle</td><td><code>angle</code></td><td>0-360deg</td><td><code>--pm-grad-angle-{000-255}</code></td></tr>
+      <tr><td>Stop Position</td><td><code>stop</code></td><td>0-100%</td><td><code>--pm-grad-stop-{000-255}</code></td></tr>
+      <tr><td>Radial Size</td><td><code>radial</code></td><td>0-128%</td><td><code>--pm-grad-radial-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- TEXT -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">📝 Text</span>
+    <span class="category-count">2,613 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Tracking</td><td><code>tracking</code></td><td>-0.5 to 0.5em</td><td><code>--pm-text-tracking-{000-255}</code></td></tr>
+      <tr><td>Leading</td><td><code>leading</code></td><td>0.5-5.5</td><td><code>--pm-text-leading-{000-255}</code></td></tr>
+      <tr><td>Word Space</td><td><code>word</code></td><td>-0.5 to 1.5em</td><td><code>--pm-text-word-{000-255}</code></td></tr>
+      <tr><td>Indent</td><td><code>indent</code></td><td>0-64rem</td><td><code>--pm-text-indent-{000-255}</code></td></tr>
+      <tr><td>Underline Offset</td><td><code>underline-offset</code></td><td>0-32px</td><td><code>--pm-text-underline-offset-{000-255}</code></td></tr>
+      <tr><td>Decoration Thick</td><td><code>decoration-thick</code></td><td>0-32px</td><td><code>--pm-text-decoration-thick-{000-255}</code></td></tr>
+      <tr><td>Shadow X</td><td><code>shadow-x</code></td><td>-16 to 48px</td><td><code>--pm-text-shadow-x-{000-255}</code></td></tr>
+      <tr><td>Shadow Y</td><td><code>shadow-y</code></td><td>0-64px</td><td><code>--pm-text-shadow-y-{000-255}</code></td></tr>
+      <tr><td>Shadow Blur</td><td><code>shadow-blur</code></td><td>0-64px</td><td><code>--pm-text-shadow-blur-{000-255}</code></td></tr>
+      <tr><td>Tab Size</td><td><code>tab</code></td><td>0-32</td><td><code>--pm-text-tab-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- GRIDS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🔳 Grids</span>
+    <span class="category-count">2,844 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Columns</td><td><code>cols</code></td><td>1-256</td><td><code>--pm-grid-cols-{001-256}</code></td></tr>
+      <tr><td>Rows</td><td><code>rows</code></td><td>1-256</td><td><code>--pm-grid-rows-{001-256}</code></td></tr>
+      <tr><td>Column Span</td><td><code>col-span</code></td><td>1-256</td><td><code>--pm-grid-col-span-{001-256}</code></td></tr>
+      <tr><td>Row Span</td><td><code>row-span</code></td><td>1-256</td><td><code>--pm-grid-row-span-{001-256}</code></td></tr>
+      <tr><td>Gap</td><td><code>gap</code></td><td>0-64rem</td><td><code>--pm-grid-gap-{000-255}</code></td></tr>
+      <tr><td>Auto Fit</td><td><code>auto-fit</code></td><td>50-1074px</td><td><code>--pm-grid-auto-fit-{000-255}</code></td></tr>
+      <tr><td>Auto Fill</td><td><code>auto-fill</code></td><td>50-1074px</td><td><code>--pm-grid-auto-fill-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- BREAKPOINTS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">📱 Breakpoints</span>
+    <span class="category-count">1,292 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>Width</td><td><code>w</code></td><td>0-4096px</td><td><code>--pm-bp-w-{000-255}</code></td></tr>
+      <tr><td>Height</td><td><code>h</code></td><td>0-2048px</td><td><code>--pm-bp-h-{000-255}</code></td></tr>
+      <tr><td>Container Query</td><td><code>cq</code></td><td>0-4096px</td><td><code>--pm-cq-{000-255}</code></td></tr>
+      <tr><td>Fluid Text</td><td><code>fluid-text</code></td><td>clamp()</td><td><code>--pm-fluid-text-{000-255}</code></td></tr>
+      <tr><td>Fluid Space</td><td><code>fluid-space</code></td><td>clamp()</td><td><code>--pm-fluid-space-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- INTERACTION -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">👆 Interaction</span>
+    <span class="category-count">100 tokens</span>
+  </div>
+  <div class="category-content">
+    <p style="color:#888;margin-bottom:1rem;">Keyword-based tokens for interaction states</p>
+    <table>
+      <tr><th>Property</th><th>Examples</th></tr>
+      <tr><td>Cursor</td><td><code>--pm-int-cursor-pointer</code>, <code>--pm-int-cursor-grab</code></td></tr>
+      <tr><td>Pointer Events</td><td><code>--pm-int-pointer-auto</code>, <code>--pm-int-pointer-none</code></td></tr>
+      <tr><td>Touch Action</td><td><code>--pm-int-touch-pan-x</code>, <code>--pm-int-touch-manipulation</code></td></tr>
+      <tr><td>Scroll Snap</td><td><code>--pm-int-snap-type-x-mandatory</code></td></tr>
+      <tr><td>Resize</td><td><code>--pm-int-resize-both</code>, <code>--pm-int-resize-none</code></td></tr>
+      <tr><td>Will Change</td><td><code>--pm-int-will-transform</code>, <code>--pm-int-will-opacity</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🎛️ Audio</span>
+    <span class="category-count">4,104 tokens</span>
+  </div>
+  <div class="category-content">
+    <p style="color:#888;margin-bottom:1rem;">Music production & audio interface tokens</p>
+    <table>
+      <tr><th>Property</th><th>Code</th><th>Range</th><th>Pattern</th></tr>
+      <tr><td>VU Meter</td><td><code>vu</code></td><td>RGB gradient</td><td><code>--pm-aud-vu-{000-255}</code></td></tr>
+      <tr><td>Peak Meter</td><td><code>peak</code></td><td>HSL gradient</td><td><code>--pm-aud-peak-{000-255}</code></td></tr>
+      <tr><td>Decibels</td><td><code>db</code></td><td>-128 to +127dB</td><td><code>--pm-aud-db-{000-255}</code></td></tr>
+      <tr><td>LUFS</td><td><code>lufs</code></td><td>-60 to 0</td><td><code>--pm-aud-lufs-{000-255}</code></td></tr>
+      <tr><td>Pan</td><td><code>pan</code></td><td>-100 to +100</td><td><code>--pm-aud-pan-{000-255}</code></td></tr>
+      <tr><td>Fader</td><td><code>fader</code></td><td>0-127 MIDI</td><td><code>--pm-aud-fader-{000-255}</code></td></tr>
+      <tr><td>Knob Angle</td><td><code>knob</code></td><td>-135 to +135°</td><td><code>--pm-aud-knob-{000-255}</code></td></tr>
+      <tr><td>Attack</td><td><code>attack</code></td><td>0-5000ms</td><td><code>--pm-aud-attack-{000-255}</code></td></tr>
+      <tr><td>Decay</td><td><code>decay</code></td><td>0-5000ms</td><td><code>--pm-aud-decay-{000-255}</code></td></tr>
+      <tr><td>Sustain</td><td><code>sustain</code></td><td>0-100%</td><td><code>--pm-aud-sustain-{000-255}</code></td></tr>
+      <tr><td>Release</td><td><code>release</code></td><td>0-10000ms</td><td><code>--pm-aud-release-{000-255}</code></td></tr>
+      <tr><td>Frequency</td><td><code>freq</code></td><td>20-20000Hz</td><td><code>--pm-aud-freq-{000-255}</code></td></tr>
+      <tr><td>Q / Resonance</td><td><code>q</code></td><td>0.1-30</td><td><code>--pm-aud-q-{000-255}</code></td></tr>
+      <tr><td>BPM</td><td><code>bpm</code></td><td>20-300</td><td><code>--pm-aud-bpm-{000-255}</code></td></tr>
+      <tr><td>Timing</td><td><code>timing</code></td><td>ms divisions</td><td><code>--pm-aud-timing-{000-255}</code></td></tr>
+      <tr><td>Spectrum</td><td><code>spectrum</code></td><td>HSL by freq</td><td><code>--pm-aud-spectrum-{000-255}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- FONTS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🔠 Fonts</span>
+    <span class="category-count">862 tokens</span>
+  </div>
+  <div class="category-content">
+    <table>
+      <tr><th>File</th><th>Count</th><th>Pattern</th></tr>
+      <tr><td>Sans</td><td>101</td><td><code>--pm-font-sans-{000-100}</code></td></tr>
+      <tr><td>Serif</td><td>90</td><td><code>--pm-font-serif-{000-089}</code></td></tr>
+      <tr><td>Mono</td><td>60</td><td><code>--pm-font-mono-{000-059}</code></td></tr>
+      <tr><td>Script</td><td>90</td><td><code>--pm-font-script-{000-089}</code></td></tr>
+      <tr><td>Display</td><td>90</td><td><code>--pm-font-display-{000-089}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ICONS -->
+<div class="category">
+  <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+    <span class="category-title">🎯 Icons</span>
+    <span class="category-count">3,456 tokens</span>
+  </div>
+  <div class="category-content">
+    <p style="color:#888;margin-bottom:1rem;">Icon names × 4 styles (line, solid, duotone, thin)</p>
+    <table>
+      <tr><th>File</th><th>Icons</th><th>Pattern</th></tr>
+      <tr><td>UI</td><td>176</td><td><code>--pm-icon-ui-{style}-{000-175}</code></td></tr>
+      <tr><td>Audio</td><td>136</td><td><code>--pm-icon-aud-{style}-{000-135}</code></td></tr>
+      <tr><td>Nav</td><td>57</td><td><code>--pm-icon-nav-{style}-{000-056}</code></td></tr>
+      <tr><td>Social</td><td>63</td><td><code>--pm-icon-soc-{style}-{000-062}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<footer style="margin-top:4rem;padding-top:2rem;border-top:1px solid var(--pm-border);color:#666;text-align:center;">
+  <p>Polymorphi.css Token Registry • 70,527 tokens • v1.0.0</p>
+  <p style="margin-top:0.5rem;">MIT License</p>
+</footer>
+
+</body>
+</html>
